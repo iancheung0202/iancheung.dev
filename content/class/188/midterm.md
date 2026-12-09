@@ -1,7 +1,7 @@
 +++
 title = "midterm"
 weight = 0
-updated = 2026-11-07T21:09:12Z
+updated = 2026-11-09T10:23:21Z
 +++
 
 # CS 188 Midterm Study Guide
@@ -40,7 +40,7 @@ A search problem = **(states, actions, transition model, action cost, start stat
 * **Greedy search**: priority = $h(n)$ only. Fast but not complete/optimal.
 * **A* search**: priority = $f(n) = g(n) + h(n)$ (backward + forward cost estimate). Complete & optimal **if heuristic is admissible** (tree search) or **consistent** (graph search).
 
-**Admissibility**: $0 \le h(n) \le h^*(n)$ for all $n$ (never overestimates true cost to goal). Required for A* **tree search** optimality.
+**Admissibility**: $0 \le h(n) \le h^\*(n)$ for all $n$ (never overestimates true cost to goal). Required for A* **tree search** optimality.
 
 **Consistency**: $h(n) \le \text{cost}(n, n') + h(n')$ for every edge (triangle inequality). Consistency $\Rightarrow$ admissibility. Required for A* **graph search** optimality (an inconsistent-but-admissible heuristic keeps A* graph search **complete** but may lose **optimality**).
 
@@ -173,11 +173,11 @@ $$\text{UCB1}(n) = \frac{U(n)}{N(n)} + C \sqrt{\frac{\log N(\text{parent})}{N(n)
 
 ### 4.2 Bellman Equation (optimality condition, not an algorithm)
 
-$$V^*(s) = \max_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
+$$V^\*(s) = \max_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
 
-$$Q^*(s,a) = \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
+$$Q^\*(s,a) = \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
 
-$$V^*(s) = \max_{a} Q^*(s,a)$$
+$$V^\*(s) = \max_{a} Q^*(s,a)$$
 
 ### 4.3 Value Iteration
 
@@ -196,7 +196,7 @@ $$Q_{k+1}(s,a) \leftarrow \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma \max_{a'
 
 ### 4.4 Policy Extraction
 
-$$\pi^*(s) = \operatorname*{argmax}_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
+$$\pi^\*(s) = \operatorname*{argmax}\_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^*(s') \right]$$
 
 Cheaper if you already have optimal **Q-values** (just argmax, no re-computation needed).
 
@@ -204,7 +204,7 @@ Cheaper if you already have optimal **Q-values** (just argmax, no re-computation
 
 1. Start with arbitrary policy $\pi_0$.
 2. **Policy evaluation**: solve $V^{\pi}(s) = \sum_{s'} T(s,\pi(s),s') \left[ R(s,\pi(s),s') + \gamma V^{\pi}(s') \right]$ — a linear system (no max needed since action is fixed), or iterate to convergence.
-3. **Policy improvement**: $\pi_{i+1}(s) = \operatorname*{argmax}_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^{\pi_i}(s') \right]$.
+3. **Policy improvement**: $\pi_{i+1}(s) = \operatorname*{argmax}\_{a} \sum_{s'} T(s,a,s') \left[ R(s,a,s') + \gamma V^{\pi_i}(s') \right]$.
 4. Repeat until policy stops changing → optimal.
 5. Converges in **fewer iterations** than value iteration typically (policies converge faster than values), though each iteration can be more expensive.
 
@@ -289,7 +289,7 @@ $$w_i \leftarrow w_i + \alpha \cdot \text{difference} \cdot f_i(s,a)$$
 
 * DAG + one CPT per node: $P(X_i \mid \text{Parents}(X_i))$.
 * Joint distribution factorization: $P(X_1,\ldots,X_n) = \prod_{i=1}^{n} P(X_i \mid \text{Parents}(X_i))$.
-* **CPT size**: $(\text{domain size})^{(\#\text{parents}+1)}$ entries (e.g., 3 ternary parents feeding one ternary node → $3^3 = 27$ entries — parents' own values aren't included, just the count of conditioning variables + itself).
+* **CPT size**: domain size^(# of parents + 1) entries (e.g., 3 ternary parents feeding one ternary node → $3^3 = 27$ entries — parents' own values aren't included, just the count of conditioning variables + itself).
 * Edges do **not** necessarily imply causation — just possible dependence.
 
 ### 6.3 Independence from Structure
