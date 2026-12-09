@@ -1,3 +1,9 @@
++++
+title = "quizterm1-guide"
+weight = 0
+updated = 2026-12-09T20:57:23Z
++++
+
 # Data C100 Quizterm 1: Concept Study Guide
 
 Organized by concept, not by question. Anything on the reference sheet (method names, regex operator table, SQL syntax) is skipped; this is what you need in your head. Each section ends with a short **Exam lens**: how it has been tested, and how a curveball might look.
