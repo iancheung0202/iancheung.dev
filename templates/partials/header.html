@@ -15,8 +15,10 @@
         <nav id="navbar" class="navbar">
           <ul>
             <li><a class="nav-link{% if here == "/" %} active{% endif %}" href="/" id="home" data-pitch="C4">home</a></li>
+            {%- if config.extra.story_live %}
             <li class="nav-divider page">/</li>
             <li><a class="non-nav-link page{% if here is starting_with("/story/") %} active{% endif %}" href="/story/" id="nav-story" data-pitch="E4">story</a></li>
+            {%- endif %}
             <li class="nav-divider page">/</li>
             <li><a class="non-nav-link page{% if here is starting_with("/wall/") %} active{% endif %}" href="/wall/" id="nav-notes" data-pitch="G4">wall</a></li>
             <li class="nav-divider page">/</li>
