@@ -3,3 +3,4 @@ build.log
 .lock
 .last-build
 .next-stamp
+staged

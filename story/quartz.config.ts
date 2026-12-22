@@ -1,12 +1,11 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
-// Story pages of iancheung.dev. Notes live in Nextcloud (Story folder); a note is published
-// only when its front matter says `publish: true`.
+// Story pages of iancheung.dev. Notes live in Nextcloud (Story folder); stage.py picks the notes
+// tagged Published there and build.sh hands them to Quartz.
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Story",
-    pageTitleSuffix: " - Ian Cheung",
     enableSPA: false,
     enablePopovers: true,
     analytics: null,
@@ -51,7 +50,7 @@ const config: QuartzConfig = {
   plugins: {
     transformers: [
       Plugin.FrontMatter(),
-      Plugin.CreatedModifiedDate({ priority: ["frontmatter", "filesystem"] }),
+      Plugin.CreatedModifiedDate({ priority: ["filesystem"] }),
       Plugin.SyntaxHighlighting({
         theme: { light: "github-light", dark: "github-dark" },
         keepBackground: false,
@@ -63,7 +62,7 @@ const config: QuartzConfig = {
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
     ],
-    filters: [Plugin.ExplicitPublish()],
+    filters: [],
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
