@@ -1,0 +1,209 @@
+@use "./base.scss";
+
+// iancheung.dev look: colours and type from the site's tokens.css, header shared with the site.
+:root {
+  --ic-accent: rgb(4, 58, 116);
+  --ic-accent-bright: rgb(99, 179, 255);
+  --ic-on-accent: rgb(255, 255, 255);
+  --ic-paper: rgb(246, 245, 240);
+  --ic-surface: rgb(255, 255, 255);
+  --ic-ink: rgb(0, 0, 0);
+  --ic-ink-muted: rgb(40, 39, 39);
+  --ic-ink-faint: rgba(0, 0, 0, 0.35);
+  --ic-line: rgba(0, 0, 0, 0.12);
+  --ic-tint: rgb(222, 226, 228);
+  --ic-tint-strong: rgb(204, 212, 219);
+  --ic-header: rgb(0, 0, 0);
+  --ic-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --ic-width: 1100px;
+  --ic-gutter: max(24px, calc((100vw - var(--ic-width)) / 2 + 24px));
+  --ic-width: 1100px;
+  --ic-gutter: max(24px, calc((100vw - var(--ic-width)) / 2 + 24px));
+}
+:root[saved-theme="dark"] {
+  --ic-accent: rgb(89, 197, 139);
+  --ic-accent-bright: rgb(89, 197, 139);
+  --ic-on-accent: rgb(4, 33, 15);
+  --ic-paper: rgb(0, 0, 0);
+  --ic-surface: rgb(20, 21, 20);
+  --ic-ink: rgb(246, 245, 240);
+  --ic-ink-muted: rgb(223, 223, 223);
+  --ic-ink-faint: rgba(255, 255, 255, 0.35);
+  --ic-line: rgba(255, 255, 255, 0.14);
+  --ic-tint: rgb(16, 35, 25);
+  --ic-tint-strong: rgb(25, 55, 39);
+  --ic-header: rgb(20, 21, 20);
+  --ic-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+:root[data-nerd="on"] body { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+body { padding-top: 80px; background: var(--ic-paper); }
+.ic-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: 80px;
+  margin: 0;
+  box-sizing: border-box;
+  padding-inline: var(--ic-gutter);
+  background: var(--ic-header);
+}
+.page-header > header { margin: 0; }
+.ic-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; }
+.ic-name { display: flex; align-items: center; }
+.ic-brand { font: 700 32px/1.2 "Poppins", sans-serif; color: #fff; white-space: nowrap; text-decoration: none; }
+.ic-tools { display: inline-flex; align-items: center; margin-left: 16px; }
+.ic-tools button {
+  position: relative;
+  all: unset;
+  position: relative;
+  display: block;
+  margin-left: 4px;
+  line-height: 0;
+  font-size: 27px;
+  color: #fff;
+  cursor: pointer;
+}
+.ic-tools button:first-child { margin-left: 0; }
+.ic-tools button:hover,
+.ic-tools button.ic-active { color: var(--ic-accent-bright); }
+.ic-tools button:focus-visible { outline: 2px solid var(--ic-accent-bright); outline-offset: 2px; }
+.ic-icon { display: block; fill: currentColor; }
+[saved-theme="light"] .ic-when-dark,
+[saved-theme="dark"] .ic-when-light { display: none; }
+.ic-tools [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%) translateY(-4px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--ic-surface);
+  color: var(--ic-ink);
+  font: 500 12px/1.4 "Poppins", sans-serif;
+  white-space: nowrap;
+  box-shadow: var(--ic-shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.ic-tools [data-tip]:hover::after,
+.ic-tools [data-tip]:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.ic-nav ul { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.ic-nav li { position: relative; }
+.ic-nav li + li { margin-left: 30px; }
+.ic-nav a,
+.ic-nav .ic-div {
+  position: relative;
+  font: 400 16px/1.5 "Poppins", sans-serif;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ic-nav a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--ic-accent-bright);
+}
+.ic-nav a:hover,
+.ic-nav a.active { color: var(--ic-accent-bright); }
+.ic-nav a:hover::before,
+.ic-nav a.active::before { width: 25px; }
+.ic-burger { all: unset; display: none; color: #fff; font-size: 28px; line-height: 0; cursor: pointer; }
+.ic-burger .ic-when-open,
+.ic-nav.ic-open .ic-burger .ic-when-closed { display: none; }
+.ic-nav.ic-open .ic-burger .ic-when-open { display: block; }
+
+/* phones and tablets: the links fold into a menu, as on the site */
+@media (max-width: 991px) {
+  .ic-burger { display: block; }
+  .ic-nav ul,
+  .ic-nav .ic-div { display: none; }
+  .ic-nav.ic-open { position: fixed; inset: 0; z-index: 3000; background: var(--ic-paper); }
+  .ic-nav.ic-open .ic-burger { position: absolute; top: 15px; right: 15px; color: var(--ic-accent); }
+  .ic-nav.ic-open ul {
+    display: block;
+    position: absolute;
+    inset: 55px 15px 45px 15px;
+    padding: 10px 0;
+    overflow-y: auto;
+    border: 2px solid var(--ic-line);
+  }
+  .ic-nav.ic-open li { padding: 12px 20px; margin: 0; }
+  .ic-nav.ic-open a { color: var(--ic-ink-muted); }
+  .ic-nav.ic-open a:hover,
+  .ic-nav.ic-open a.active { color: var(--ic-accent); }
+  .ic-nav.ic-open a::before { background: var(--ic-accent); }
+}
+@media (max-width: 768px) {
+    .ic-header { height: 60px; padding-inline: 16px; }
+  body { padding-top: 60px; }
+  .ic-brand { font-size: 26px; }
+}
+@media (max-width: 400px) {
+  .ic-brand { font-size: 22px; }
+  .ic-tools { margin-left: 10px; }
+  .ic-tools button { font-size: 23px; }
+}
+
+
+// "STORY / ABOUT ME" heading block, as on the site
+.ic-section { margin: 0.5rem 0 1rem; }
+.ic-section-label { margin: 0 0 4px; font: 500 13px/1.4 "Poppins", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--ic-accent); }
+.ic-section-heading { margin: 0 0 12px; font: 400 44px/1 "Crowd Pleaser", "Poppins", sans-serif; text-transform: uppercase; color: var(--ic-ink); }
+.ic-section-blurb { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ic-ink-muted); }
+@font-face { font-family: "Atkinson Hyperlegible Next VF"; src: url("/fonts/AtkinsonHyperlegibleNext.ttf") format("truetype-variations"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Crowd Pleaser"; src: url("/fonts/Crowd%20Pleaser.otf") format("opentype"); font-display: swap; }
+
+// the site's column: tree on the left, page on the right, 1100px wide like the other pages
+.page { max-width: var(--ic-width); }
+.page > #quartz-body .page-header { margin-top: 0; }
+@media (min-width: 800px) {
+  .page > #quartz-body {
+    padding: 0 24px;
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 40px;
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-sidebar-right"
+      "grid-sidebar-left grid-footer";
+  }
+  .page > #quartz-body .sidebar.left { top: 80px; height: calc(100vh - 80px); padding: 2rem 0; overflow-y: auto; }
+  .page > #quartz-body .center { padding-top: 1.5rem; }
+  .page > #quartz-body .sidebar.right {
+    position: initial;
+    height: unset;
+    width: 100%;
+    flex-direction: row;
+    padding: 2rem 0;
+    & > * { flex: 1; max-height: 24rem; }
+  }
+}
+@media (max-width: 800px) {
+  .page > #quartz-body .sidebar.left { flex-wrap: wrap; padding-top: 0; row-gap: 0.75rem; }
+  .ic-section { flex: 0 0 100%; order: -1; margin-bottom: 0; }
+  .ic-section-heading { font-size: 36px; }
+}
+article img { border-radius: 6px; }
+
+// page names in the tree use the site's file-name face
+.explorer .explorer-content { font-family: "Atkinson Hyperlegible Next VF", "Open Sans", sans-serif; }
+.explorer .explorer-content a { color: var(--ic-ink-muted); opacity: 1; }
+.explorer .explorer-content a:hover { color: var(--ic-ink); }
+.explorer .explorer-content a.active { color: var(--secondary); font-weight: 700; }
+.search > .search-button { background: transparent; border: 1px solid var(--lightgray); border-radius: 6px; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600; }
+a.internal { background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.explorer a.internal, .breadcrumb-container a, .toc a, .backlinks a, .explorer-content a { text-decoration: none; }
+.page-footer, footer { display: none; }
