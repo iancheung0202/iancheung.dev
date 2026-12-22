@@ -29,7 +29,8 @@ jobs:
 
       - name: run container and smoke test
         run: |
-          mkdir -p data
+          # the story pages are built on the VPS from Nextcloud; CI only needs a page to serve
+          mkdir -p data/story && echo story > data/story/index.html
           docker run -d --name site -p 8085:8085 \
             -e FLASK_SECRET_KEY=ci-only-not-a-secret -e PASSWORD=ci \
             -v "$PWD/data:/app/data" iancheung-dev-site:ci
