@@ -9,7 +9,6 @@ import re
 import struct
 import threading
 import time
-import tomllib
 import urllib.error
 import urllib.request
 import uuid
@@ -783,8 +782,6 @@ def notes_delete(nid):
 # Story pages are written in Nextcloud (the Story folder) and built by Quartz into data/story;
 # see /root/story. Quartz links to pages without the .html ending.
 STORY_DIR = os.path.join(DATA_DIR, "story")
-with open(os.path.join(ROOT_DIR, "config.toml"), "rb") as f:
-    STORY_LIVE = bool(tomllib.load(f).get("extra", {}).get("story_live"))
 # addresses of the story pages before the move
 OLD_STORY = {
     "origins/welcome": "",
@@ -798,8 +795,6 @@ OLD_STORY = {
 @app.route("/story/")
 @app.route("/story/<path:path>")
 def story(path=""):
-    if not STORY_LIVE:
-        abort(404)
     target = os.path.normpath(os.path.join(STORY_DIR, path))
     if not target.startswith(STORY_DIR):
         abort(404)

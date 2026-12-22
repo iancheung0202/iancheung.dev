@@ -21,7 +21,7 @@ for _ in $(seq 1 30); do
 done
 
 expect 200 /
-expect 404 /story/  # hidden: story_live = false in config.toml
+expect 200 /story/
 expect 200 /wall/
 expect 302 /class/
 expect 200 /colophon/

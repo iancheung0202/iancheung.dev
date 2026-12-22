@@ -6,5 +6,5 @@ generate_feeds = false
 hard_link_static = false
 
 [extra]
-# the story pages (Quartz, see /root/story) and their nav link; false hides both
-story_live = false
+# false leaves the story link out of the header; /story stays reachable by its address
+story_nav = false
