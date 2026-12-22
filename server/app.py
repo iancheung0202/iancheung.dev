@@ -347,7 +347,7 @@ def home():
 
 # ---------------------------------------------------------------------------
 # Site build. Zola renders content/ into public/; the editor below changes
-# files under content/story and content/class and rebuilds, so saving publishes.
+# files under content/story and rebuilds, so saving publishes.
 # ---------------------------------------------------------------------------
 
 BUILD_LOCK = threading.Lock()
@@ -407,15 +407,15 @@ def build_failed(error):
 
 
 # ---------------------------------------------------------------------------
-# Story and class: markdown pages with TOML front matter, the format zola reads.
+# Story: markdown pages with TOML front matter, the format zola reads.
 #   content/<section>/<folder>/_index.md   title, weight, [extra] icon
 #   content/<section>/<folder>/<slug>.md   title, weight, updated, [extra] icon
 #   content/<section>/<folder>/<file>      any other file, listed in the class tree
 # One editor serves both sections; the routes take the section name first.
 # ---------------------------------------------------------------------------
 
-SECTIONS = {"story": "story.html", "class": "class.html"}  # folder template
-SECTION_RULE = "<any(story, class):section>"
+SECTIONS = {"story": "story.html"}  # folder template
+SECTION_RULE = "<any(story):section>"
 MAX_FILE_BYTES = 64 * 1024 * 1024
 FILE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,110}\.[A-Za-z0-9]{1,8}$")
 app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_BYTES + 1024 * 1024
@@ -1345,6 +1345,14 @@ def notes_delete(nid):
             os.remove(image_path(nid))
         save_db(db)
     return jsonify(ok=True)
+
+
+# class notes moved to Nextcloud; old links land on the public share
+@app.route("/class")
+@app.route("/class/")
+@app.route("/class/<path:_path>")
+def class_moved(_path=""):
+    return redirect("https://cloud.iancheung.dev/s/class", code=302)
 
 
 @app.route("/<path:path>")
