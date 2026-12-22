@@ -22,5 +22,60 @@
     new MutationObserver(fill).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   })();
+
+  // values that can change are read from the site itself, so this page cannot go stale
+  (function () {
+    var root = document.documentElement;
+    var words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    function word(n) { return words[n] || String(n); }
+    function set(name, text) {
+      document.querySelectorAll('[data-live="' + name + '"]').forEach(function (el) { el.textContent = text; });
+    }
+    function pretty(note) { return note.replace(/\d+$/, '').replace('#', '\u266f').replace(/^([A-G])b$/, '$1\u266d'); }
+
+    var fonts = document.querySelectorAll('.specimen').length, mono = document.querySelectorAll('.specimen-sample.mono').length;
+    set('fonts', word(fonts - mono));
+    set('fonts-all', word(fonts));
+    set('buttons', word(document.querySelectorAll('.h1-tools > *').length));
+
+    function scale() {
+      var notes = [];
+      document.querySelectorAll('#navbar a[data-pitch]').forEach(function (a) { notes.push(pretty(a.getAttribute('data-pitch'))); });
+      if (notes.length) set('scale', notes.join(', '));
+      set('mode', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    }
+    function track() {
+      var audio = document.getElementById('audio');
+      if (!audio) return;
+      var name = decodeURIComponent((audio.getAttribute('src') || '').split('/').pop()).replace(/\.[^.]+$/, '').replace(/ - Ian Cheung$/, '');
+      if (name) set('track', name);
+    }
+    function photo() {
+      var file = root.getAttribute('data-photo');
+      try { file = file || sessionStorage.getItem('bg-photo'); } catch (_) {}
+      if (!file) return;
+      set('photo', file.replace(/\.[^.]+$/, ''));
+      document.querySelectorAll('[data-live-show="photo"]').forEach(function (el) { el.hidden = false; });
+    }
+    function clock() {
+      var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+      set('clock', p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()));
+    }
+    clock(); setInterval(clock, 1000);
+    document.querySelectorAll('time[data-built]').forEach(function (el) {
+      el.textContent = new Date(el.dateTime).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    });
+    function all() { scale(); track(); photo(); }
+    all();
+    window.addEventListener('load', function () { all(); setTimeout(all, 1500); });
+    new MutationObserver(scale).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    fetch('/img/bg/manifest.json').then(function (r) { return r.json(); }).then(function (list) { set('photos', list.length); }).catch(function () {});
+    fetch('/api/colophon').then(function (r) { return r.json(); }).then(function (d) {
+      set('code-digits', word(d.code_digits));
+      set('code-every', d.code_seconds === 60 ? 'minute' : d.code_seconds + ' seconds');
+      set('python', d.python); set('flask', d.flask);
+    }).catch(function () {});
+  })();
 </script>
 {% endblock scripts %}

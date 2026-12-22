@@ -50,7 +50,7 @@
   function icon(name, cls) {
     return '<svg class="ic-icon ' + (cls || '') + '" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em"><path d="' + ICON[name] + '"/></svg>';
   }
-  var STORY_NAV = false; // the story link is left out of the header for now; true brings it back
+  var STORY_NAV = true; // false leaves the story link out of the header
   // name, address, opens in a new tab
   var LINKS = [['home', SITE + '/'], ['story', SITE + '/story/'], ['wall', SITE + '/wall/'], ['class', '/s/class'],
                ['colophon', SITE + '/colophon/'], ['tools', 'https://home.iancheung.dev', true], ['resume', SITE + '/resume.pdf', true]];

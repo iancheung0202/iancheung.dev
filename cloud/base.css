@@ -145,11 +145,12 @@
 
 #body-public .ic-nav ul { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
 #body-public .ic-nav li { position: relative; }
-#body-public .ic-nav li + li { margin-left: 30px; }
+#body-public .ic-nav li + li { margin-left: 26px; }
+@media (min-width: 992px) and (max-width: 1199px) { #body-public .ic-nav li + li { margin-left: 16px; } }
 #body-public .ic-nav a,
 #body-public .ic-nav .ic-div {
   position: relative;
-  font: 400 16px/1.5 "Poppins", sans-serif;
+  font: 500 16px/1.5 "Poppins", sans-serif;
   color: #fff;
   white-space: nowrap;
   text-decoration: none;

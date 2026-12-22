@@ -7,4 +7,4 @@ hard_link_static = false
 
 [extra]
 # false leaves the story link out of the header; /story stays reachable by its address
-story_nav = false
+story_nav = true

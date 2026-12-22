@@ -1,0 +1,1 @@
+{% set d = load_data(path="Dockerfile", format="plain") %}{{ d | split(pat="getzola/zola:v") | nth(n=1) | split(pat=" ") | first }}

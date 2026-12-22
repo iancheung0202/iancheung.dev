@@ -18,7 +18,7 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Poppins",
+        header: { name: "Poppins", weights: [400, 500, 600, 700] },
         body: "Open Sans",
         code: "IBM Plex Mono",
       },

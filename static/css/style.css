@@ -176,7 +176,7 @@ h6 {
 
 #header .intro {
   max-width: 720px;
-  padding-top: 22px;
+  padding-top: 10px;
   word-break: break-word;
 }
 
@@ -457,7 +457,7 @@ body.page .site-main { padding-top: 110px; animation: page-in 0.25s ease both; }
 }
 
 .navbar li+li {
-  margin-left: 30px;
+  margin-left: 26px;
 }
 
 .navbar a,
@@ -469,7 +469,7 @@ body.page .site-main { padding-top: 110px; animation: page-in 0.25s ease both; }
   padding: 0;
   font-family: "Poppins", sans-serif;
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
   color: white;
   white-space: nowrap;
 }
@@ -949,7 +949,7 @@ button,
 .now-message-note[data-kind="err"] { color: rgb(206, 62, 62); }
 .now-role::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--role); flex: none; }
 
-/* home: six nav links must clear the activity card on narrower desktops */
+/* narrower desktops: the seven nav links sit closer together so they clear my name (and the activity card on home) */
 @media (min-width: 992px) and (max-width: 1199px) {
-  #header:not(.header-top) .navbar li+li { margin-left: 18px; }
+  .navbar li+li { margin-left: 16px; }
 }

@@ -3,8 +3,10 @@ from __future__ import annotations
 import base64
 import functools
 import hmac
+import importlib.metadata
 import json
 import os
+import platform
 import re
 import struct
 import threading
@@ -685,6 +687,17 @@ def message_send():
     except (urllib.error.URLError, OSError, ValueError):
         return jsonify(error="Discord did not take it. Try again in a moment."), 502
     return jsonify(ok=True)
+
+
+@app.route("/api/colophon")
+def colophon_facts():
+    """Values the colophon page shows, so it does not have to hardcode them."""
+    return jsonify(
+        code_digits=len(access_code(0)),
+        code_seconds=ACCESS_STEP_SECONDS,
+        python=platform.python_version(),
+        flask=importlib.metadata.version("flask"),
+    )
 
 
 @app.route("/api/notes")

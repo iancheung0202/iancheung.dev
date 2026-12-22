@@ -1,5 +1,4 @@
 // The iancheung.dev header (name, the three toggles, nav), so story pages read as part of the site.
-// The story link is left out for now, as on the rest of the site (story_nav in the site's config.toml).
 // @ts-ignore
 import initScript from "./scripts/siteheader-init.inline"
 // @ts-ignore
@@ -18,7 +17,7 @@ const SiteHeader: QuartzComponent = () => (
         </span>
       </div>
       <nav class="ic-nav">
-        <ul><li><a href="/" data-light="C4" data-dark="Bb3">home</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/wall/" data-light="D4" data-dark="C4">wall</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="https://cloud.iancheung.dev/s/class" data-light="E4" data-dark="D4">class</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/colophon/" data-light="F#4" data-dark="E4">colophon</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="https://home.iancheung.dev" data-light="G#4" data-dark="F#4" target="_blank" rel="noopener">tools</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/resume.pdf" data-light="A#4" data-dark="G#4" target="_blank" rel="noopener">resume</a></li></ul>
+        <ul><li><a href="/" data-light="C4" data-dark="Bb3">home</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/story/" class="active" data-light="D4" data-dark="C4">story</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/wall/" data-light="E4" data-dark="D4">wall</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="https://cloud.iancheung.dev/s/class" data-light="F#4" data-dark="E4">class</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/colophon/" data-light="G#4" data-dark="F#4">colophon</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="https://home.iancheung.dev" data-light="A#4" data-dark="G#4" target="_blank" rel="noopener">tools</a></li><li class="ic-div" aria-hidden="true">/</li><li><a href="/resume.pdf" data-light="C5" data-dark="Bb4" target="_blank" rel="noopener">resume</a></li></ul>
         <button type="button" class="ic-burger" aria-label="Menu" aria-expanded="false"><svg class="ic-icon ic-when-closed" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z" /></svg><svg class="ic-icon ic-when-open" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg></button>
       </nav>
     </div>

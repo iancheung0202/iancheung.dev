@@ -17,18 +17,18 @@
             <li><a class="nav-link{% if here == "/" %} active{% endif %}" href="/" id="home" data-pitch="C4">home</a></li>
             {%- if config.extra.story_nav %}
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page{% if here is starting_with("/story/") %} active{% endif %}" href="/story/" id="nav-story" data-pitch="E4">story</a></li>
+            <li><a class="non-nav-link page{% if here is starting_with("/story/") %} active{% endif %}" href="/story/" id="nav-story" data-pitch="D4">story</a></li>
             {%- endif %}
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page{% if here is starting_with("/wall/") %} active{% endif %}" href="/wall/" id="nav-notes" data-pitch="D4">wall</a></li>
+            <li><a class="non-nav-link page{% if here is starting_with("/wall/") %} active{% endif %}" href="/wall/" id="nav-notes" data-pitch="E4">wall</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="nav-link page" href="https://cloud.iancheung.dev/s/class" id="nav-class" data-pitch="E4">class</a></li>
+            <li><a class="nav-link page" href="https://cloud.iancheung.dev/s/class" id="nav-class" data-pitch="F#4">class</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page{% if here is starting_with("/colophon/") %} active{% endif %}" href="/colophon/" id="nav-colophon" data-pitch="F#4">colophon</a></li>
+            <li><a class="non-nav-link page{% if here is starting_with("/colophon/") %} active{% endif %}" href="/colophon/" id="nav-colophon" data-pitch="G#4">colophon</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page" href="https://home.iancheung.dev" id="nav-tools" data-pitch="G#4" target="_blank" rel="noopener">tools</a></li>
+            <li><a class="non-nav-link page" href="https://home.iancheung.dev" id="nav-tools" data-pitch="A#4" target="_blank" rel="noopener">tools</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page" href="/resume.pdf" data-pitch="A#4" id="resume-nav-link" target="_blank" rel="noopener">resume</a></li>
+            <li><a class="non-nav-link page" href="/resume.pdf" data-pitch="C5" id="resume-nav-link" target="_blank" rel="noopener">resume</a></li>
           </ul>
           <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Menu" aria-expanded="false">{{ ui::icon(name="list", class="when-closed") }}{{ ui::icon(name="x", class="when-open") }}</button>
         </nav>
