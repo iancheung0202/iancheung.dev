@@ -6,9 +6,7 @@ import hmac
 import json
 import os
 import re
-import shutil
 import struct
-import subprocess
 import threading
 import time
 import urllib.error
@@ -35,10 +33,9 @@ from flask import (
 load_dotenv()
 
 
-# Repo layout: content/ (markdown), public/ (zola build output), data/ (runtime state)
+# Repo layout: content/ (markdown), public/ (zola build output), data/ (runtime state, story build)
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
-CONTENT_DIR = os.path.join(ROOT_DIR, "content")
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 SECRET_KEY_FILE = os.path.join(DATA_DIR, ".flask_secret")
 TODO_FILE = os.path.join(DATA_DIR, "todos.json")
@@ -50,7 +47,6 @@ LOGIN_WINDOW = 15 * 60
 LOGIN_MAX_PER_IP = 5
 LOGIN_MAX_GLOBAL = 40
 
-MAX_PAGE_CHARS = 300_000
 
 NOTES_DIR = os.path.join(DATA_DIR, "notes")
 NOTES_DB = os.path.join(NOTES_DIR, "notes.json")
@@ -343,570 +339,6 @@ def public_file(path: str):
 @app.route("/")
 def home():
     return public_file("index.html")
-
-
-# ---------------------------------------------------------------------------
-# Site build. Zola renders content/ into public/; the editor below changes
-# files under content/story and rebuilds, so saving publishes.
-# ---------------------------------------------------------------------------
-
-BUILD_LOCK = threading.Lock()
-PREVIEW_DIR = os.path.join(DATA_DIR, "preview")
-
-
-class BuildError(Exception):
-    pass
-
-
-def zola(args: list[str], cwd: str) -> None:
-    try:
-        run = subprocess.run(
-            ["zola", *args], cwd=cwd, capture_output=True, text=True, timeout=120
-        )
-    except FileNotFoundError:
-        raise BuildError("zola is not installed on the server.")
-    except subprocess.TimeoutExpired:
-        raise BuildError("zola took too long.")
-    if run.returncode:
-        detail = (run.stderr or run.stdout).strip().splitlines()
-        raise BuildError(detail[-1] if detail else "unknown error")
-
-
-def swap_in(fresh: str, live: str) -> None:
-    """Put a finished build where the site is served from. Renames when the
-    filesystem allows; in the container public/ starts out in the image layer,
-    which overlayfs will not rename, so that first time it is emptied instead."""
-    old = live + ".old"
-    shutil.rmtree(old, ignore_errors=True)
-    if os.path.isdir(live):
-        try:
-            os.rename(live, old)
-        except OSError:
-            shutil.rmtree(live)
-    try:
-        os.rename(fresh, live)
-    except OSError:
-        shutil.copytree(fresh, live)
-        shutil.rmtree(fresh, ignore_errors=True)
-    shutil.rmtree(old, ignore_errors=True)
-
-
-def rebuild() -> None:
-    """Build next to public/ and swap it in, so a failed build never leaves the
-    live site half-written."""
-    fresh = PUBLIC_DIR + ".new"
-    with BUILD_LOCK:
-        shutil.rmtree(fresh, ignore_errors=True)
-        zola(["build", "-o", fresh, "--force"], ROOT_DIR)
-        swap_in(fresh, PUBLIC_DIR)
-
-
-@app.errorhandler(BuildError)
-def build_failed(error):
-    return jsonify(error=f"The site did not build: {error}"), 500
-
-
-# ---------------------------------------------------------------------------
-# Story: markdown pages with TOML front matter, the format zola reads.
-#   content/<section>/<folder>/_index.md   title, weight, [extra] icon
-#   content/<section>/<folder>/<slug>.md   title, weight, updated, [extra] icon
-#   content/<section>/<folder>/<file>      any other file, listed in the class tree
-# One editor serves both sections; the routes take the section name first.
-# ---------------------------------------------------------------------------
-
-SECTIONS = {"story": "story.html"}  # folder template
-SECTION_RULE = "<any(story):section>"
-MAX_FILE_BYTES = 64 * 1024 * 1024
-FILE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,110}\.[A-Za-z0-9]{1,8}$")
-app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_BYTES + 1024 * 1024
-
-
-@app.errorhandler(413)
-def too_large(_error):
-    return jsonify(error="That file is too big (64 MB max)."), 413
-
-
-def section_dir(section: str) -> str:
-    return os.path.join(CONTENT_DIR, section)
-
-
-FRONT_RE = re.compile(
-    r"\A\ufeff?\+\+\+[ \t]*\r?\n(.*?)\r?\n\+\+\+[ \t]*(?:\r?\n|\Z)", re.S
-)
-KEY_ORDER = ["title", "weight", "updated", "sort_by", "template", "page_template"]
-
-
-def toml_loads(text: str) -> dict:
-    """Just enough TOML for front matter: key = value lines and [tables]."""
-    meta: dict = {}
-    table = meta
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("[") and line.endswith("]"):
-            table = meta.setdefault(line[1:-1].strip(), {})
-            continue
-        key, _, value = line.partition("=")
-        key, value = key.strip(), value.strip()
-        if value.startswith('"') and value.endswith('"') and len(value) >= 2:
-            value = re.sub(r'\\(["\\])', r"\1", value[1:-1])
-        elif re.fullmatch(r"-?\d+", value):
-            value = int(value)
-        elif value in ("true", "false"):
-            value = value == "true"
-        table[key] = value
-    return meta
-
-
-def toml_dumps(meta: dict) -> str:
-    def fmt(key: str, value: object) -> str:
-        if isinstance(value, bool):
-            return "true" if value else "false"
-        if isinstance(value, int) or key == "updated":
-            return str(value)
-        return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-    lines = []
-    keys = [k for k in KEY_ORDER if k in meta] + [
-        k for k in meta if k not in KEY_ORDER and not isinstance(meta[k], dict)
-    ]
-    for key in keys:
-        if meta[key] not in (None, ""):
-            lines.append(f"{key} = {fmt(key, meta[key])}")
-    for table, values in meta.items():
-        if isinstance(values, dict):
-            values = {k: v for k, v in values.items() if v not in (None, "")}
-            if values:
-                lines.append(f"[{table}]")
-                lines.extend(f"{k} = {fmt(k, v)}" for k, v in values.items())
-    return "+++\n" + "\n".join(lines) + "\n+++\n"
-
-
-def split_markdown(path: str) -> tuple[dict, str]:
-    try:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            text = f.read()
-    except OSError:
-        return {}, ""
-    match = FRONT_RE.match(text)
-    if not match:
-        return {}, text
-    return toml_loads(match.group(1)), text[match.end() :].lstrip("\n")
-
-
-def write_markdown(path: str, meta: dict, body: str) -> None:
-    body = (body or "").strip()
-    write_atomic(path, toml_dumps(meta) + ("\n" + body + "\n" if body else ""))
-
-
-def rewrite_meta(path: str, meta: dict) -> None:
-    """Change front matter without touching the body or the file's mtime."""
-    stat = os.stat(path) if os.path.isfile(path) else None
-    body = split_markdown(path)[1] if stat else ""
-    write_markdown(path, meta, body)
-    if stat:
-        os.utime(path, (stat.st_atime, stat.st_mtime))
-
-
-def now_stamp() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def slugify(text: str | None, fallback: str = "page") -> str:
-    text = re.sub(r"[^\w\s-]", "", (text or "").strip().lower(), flags=re.UNICODE)
-    text = re.sub(r"[\s_]+", "-", text).strip("-")
-    return text or fallback
-
-
-def safe_name(name: object) -> bool:
-    return (
-        isinstance(name, str)
-        and 0 < len(name) <= 120
-        and name not in (".", "..")
-        and not name.startswith((".", "_"))
-        and not re.search(r"[\x00-\x1f/\\]", name)
-    )
-
-
-def icon_name(value: object) -> str:
-    name = clean_text(value, 60).lower()
-    return name if re.fullmatch(r"[a-z0-9-]*", name) else ""
-
-
-def page_url(section: str, folder: str, slug: str) -> str:
-    return f"/{section}/{quote(folder)}/{quote(slug)}/"
-
-
-def file_url(section: str, folder: str, name: str) -> str:
-    return f"/{section}/{quote(folder)}/?f={quote(name)}"
-
-
-def folder_dir(section: str, folder: object) -> str | None:
-    if not safe_name(folder):
-        return None
-    path = os.path.join(section_dir(section), folder)
-    return path if os.path.isdir(path) else None
-
-
-def file_path(folder_path: str | None, name: object) -> str | None:
-    """A file kept next to a folder's pages: anything that is not markdown."""
-    if not folder_path or not safe_name(name) or name.lower().endswith(".md"):
-        return None
-    path = os.path.join(folder_path, name)
-    return path if os.path.isfile(path) else None
-
-
-def page_path(folder_path: str | None, slug: object) -> str | None:
-    if not folder_path or not safe_name(slug):
-        return None
-    path = os.path.join(folder_path, slug + ".md")
-    return path if os.path.isfile(path) else None
-
-
-def weight_of(meta: dict) -> int:
-    value = meta.get("weight")
-    return value if isinstance(value, int) else 9999
-
-
-def sorted_folders(section: str) -> list[tuple[str, dict, str]]:
-    """(path to _index.md, meta, folder name) ordered like the tree."""
-    root = section_dir(section)
-    items = []
-    for name in os.listdir(root) if os.path.isdir(root) else []:
-        path = os.path.join(root, name, "_index.md")
-        if not name.startswith((".", "_")) and os.path.isfile(path):
-            items.append((path, split_markdown(path)[0], name))
-    items.sort(key=lambda t: (weight_of(t[1]), str(t[1].get("title", t[2])).lower()))
-    return items
-
-
-def sorted_pages(folder_path: str) -> list[tuple[str, dict, str]]:
-    """(path, meta, slug) ordered like the tree."""
-    items = []
-    for name in os.listdir(folder_path):
-        if name.endswith(".md") and not name.startswith((".", "_")):
-            path = os.path.join(folder_path, name)
-            items.append((path, split_markdown(path)[0], name[:-3]))
-    items.sort(key=lambda t: (weight_of(t[1]), str(t[1].get("title", t[2])).lower()))
-    return items
-
-
-def renumber(items: list[tuple[str, dict, str]]) -> None:
-    for position, (path, meta, _) in enumerate(items):
-        if os.path.isfile(path) and meta.get("weight") != position:
-            meta["weight"] = position
-            rewrite_meta(path, meta)
-
-
-def move_item(items: list[tuple[str, dict, str]], name: str, direction: object) -> bool:
-    names = [item[2] for item in items]
-    if name not in names:
-        return False
-    i = names.index(name)
-    j = i - 1 if direction == "up" else i + 1 if direction == "down" else i
-    if 0 <= j < len(items):
-        items[i], items[j] = items[j], items[i]
-    renumber(items)
-    return True
-
-
-def next_slug(folder_path: str, base: str) -> str:
-    slug, n = base, 2
-    while os.path.exists(os.path.join(folder_path, slug + ".md")):
-        slug = f"{base}-{n}"
-        n += 1
-    return slug
-
-
-def folder_meta(section: str, label: str, weight: int, icon: str = "") -> dict:
-    return {
-        "title": label,
-        "weight": weight,
-        "sort_by": "weight",
-        "template": SECTIONS[section],
-        "extra": {"icon": icon},
-    }
-
-
-@app.route(f"/api/{SECTION_RULE}/folders", methods=["POST"])
-@admin_required
-def create_folder(section):
-    data = request.get_json(silent=True) or {}
-    label = clean_text(data.get("label"), 60)
-    if not label:
-        return jsonify(error="Folder needs a name."), 400
-    # class folders go by course number (61a, c100) and keep the label in _index.md
-    wanted = clean_text(data.get("id"), 40)
-    base = slugify(wanted) if wanted else slugify(label, fallback="folder")
-    folder, n = base, 2
-    while os.path.exists(os.path.join(section_dir(section), folder)):
-        folder = f"{base}-{n}"
-        n += 1
-    folder_path = os.path.join(section_dir(section), folder)
-    os.makedirs(folder_path, exist_ok=True)
-    write_markdown(
-        os.path.join(folder_path, "_index.md"),
-        folder_meta(
-            section, label, len(sorted_folders(section)), icon_name(data.get("icon"))
-        ),
-        "",
-    )
-    rebuild()
-    return jsonify(ok=True, id=folder), 201
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>", methods=["PUT"])
-@admin_required
-def update_folder(section, folder):
-    folder_path = folder_dir(section, folder)
-    if not folder_path:
-        abort(404)
-    data = request.get_json(silent=True) or {}
-    meta_path = os.path.join(folder_path, "_index.md")
-    meta = split_markdown(meta_path)[0]
-    if "label" in data:
-        label = clean_text(data["label"], 60)
-        if not label:
-            return jsonify(error="Folder needs a name."), 400
-        meta["title"] = label
-    if "icon" in data:
-        meta.setdefault("extra", {})["icon"] = icon_name(data["icon"])
-    write_markdown(meta_path, meta, "")
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/move", methods=["POST"])
-@admin_required
-def move_folder(section, folder):
-    direction = (request.get_json(silent=True) or {}).get("direction")
-    if not move_item(sorted_folders(section), folder, direction):
-        abort(404)
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>", methods=["DELETE"])
-@admin_required
-def delete_folder(section, folder):
-    folder_path = folder_dir(section, folder)
-    if not folder_path:
-        abort(404)
-    shutil.rmtree(folder_path, ignore_errors=True)
-    renumber(sorted_folders(section))
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/pages", methods=["POST"])
-@admin_required
-def create_page(section, folder):
-    folder_path = folder_dir(section, folder)
-    if not folder_path:
-        abort(404)
-    data = request.get_json(silent=True) or {}
-    title = clean_text(data.get("title"), 120)
-    content = str(data.get("content") or "")
-    if not title:
-        return jsonify(error="Page needs a title."), 400
-    if len(content) > MAX_PAGE_CHARS:
-        return jsonify(error="That page is too long."), 413
-    slug = next_slug(folder_path, slugify(title))
-    write_markdown(
-        os.path.join(folder_path, slug + ".md"),
-        {
-            "title": title,
-            "weight": len(sorted_pages(folder_path)),
-            "updated": now_stamp(),
-            "extra": {"icon": icon_name(data.get("icon"))},
-        },
-        content,
-    )
-    rebuild()
-    return jsonify(ok=True, url=page_url(section, folder, slug)), 201
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/pages/<slug>")
-@admin_required
-def get_page(section, folder, slug):
-    path = page_path(folder_dir(section, folder), slug)
-    if not path:
-        abort(404)
-    meta, body = split_markdown(path)
-    return jsonify(
-        title=meta.get("title") or slug.replace("-", " "),
-        content=body,
-        icon=(meta.get("extra") or {}).get("icon", ""),
-        url=page_url(section, folder, slug),
-    )
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/pages/<slug>", methods=["PUT"])
-@admin_required
-def update_page(section, folder, slug):
-    path = page_path(folder_dir(section, folder), slug)
-    if not path:
-        abort(404)
-    data = request.get_json(silent=True) or {}
-    meta, body = split_markdown(path)
-    if "title" in data:
-        title = clean_text(data["title"], 120)
-        if not title:
-            return jsonify(error="Page needs a title."), 400
-        meta["title"] = title
-    if "icon" in data:
-        meta.setdefault("extra", {})["icon"] = icon_name(data["icon"])
-    if data.get("content") is not None:
-        body = str(data["content"])
-        if len(body) > MAX_PAGE_CHARS:
-            return jsonify(error="That page is too long."), 413
-    meta["updated"] = now_stamp()
-    write_markdown(path, meta, body)
-    rebuild()
-    return jsonify(ok=True, url=page_url(section, folder, slug))
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/pages/<slug>", methods=["DELETE"])
-@admin_required
-def delete_page(section, folder, slug):
-    folder_path = folder_dir(section, folder)
-    path = page_path(folder_path, slug)
-    if not path:
-        abort(404)
-    os.remove(path)
-    renumber(sorted_pages(folder_path))
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/pages/<slug>/move", methods=["POST"])
-@admin_required
-def move_page(section, folder, slug):
-    folder_path = folder_dir(section, folder)
-    if not folder_path:
-        abort(404)
-    direction = (request.get_json(silent=True) or {}).get("direction")
-    if not move_item(sorted_pages(folder_path), slug, direction):
-        abort(404)
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(
-    f"/api/{SECTION_RULE}/folders/<folder>/pages/<slug>/relocate", methods=["POST"]
-)
-@admin_required
-def relocate_page(section, folder, slug):
-    src_dir = folder_dir(section, folder)
-    src = page_path(src_dir, slug)
-    target = (request.get_json(silent=True) or {}).get("folder")
-    dst_dir = folder_dir(section, target)
-    if not src or not dst_dir:
-        abort(404)
-    if os.path.samefile(src_dir, dst_dir):
-        return jsonify(ok=True, url=page_url(section, folder, slug))
-    new_slug = next_slug(dst_dir, slug)
-    position = len(sorted_pages(dst_dir))
-    dst = os.path.join(dst_dir, new_slug + ".md")
-    shutil.move(src, dst)
-    meta = split_markdown(dst)[0]
-    meta["weight"] = position
-    rewrite_meta(dst, meta)
-    renumber(sorted_pages(src_dir))
-    rebuild()
-    return jsonify(ok=True, url=page_url(section, target, new_slug))
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/files", methods=["POST"])
-@admin_required
-def upload_file(section, folder):
-    """A file kept next to a folder's pages (pdf, html, mp4...). Uploading a
-    name that already exists replaces that file."""
-    folder_path = folder_dir(section, folder)
-    if not folder_path:
-        abort(404)
-    upload = request.files.get("file")
-    if not upload or not upload.filename:
-        return jsonify(error="Pick a file first."), 400
-    name = clean_text(request.form.get("name") or upload.filename, 120)
-    name = re.sub(r"\s+", "-", os.path.basename(name.replace("\\", "/")))
-    if (
-        not safe_name(name)
-        or not FILE_NAME_RE.match(name)
-        or name.lower().endswith(".md")
-    ):
-        return (
-            jsonify(
-                error="Name it with letters, digits, dots or dashes, plus an extension."
-            ),
-            400,
-        )
-    path = os.path.join(folder_path, name)
-    tmp = path + ".tmp"
-    upload.save(tmp)
-    if os.path.getsize(tmp) > MAX_FILE_BYTES:
-        os.remove(tmp)
-        return jsonify(error="That file is too big (64 MB max)."), 413
-    os.replace(tmp, path)
-    rebuild()
-    return jsonify(ok=True, name=name, url=file_url(section, folder, name)), 201
-
-
-@app.route(f"/api/{SECTION_RULE}/folders/<folder>/files/<name>", methods=["DELETE"])
-@admin_required
-def delete_file(section, folder, name):
-    path = file_path(folder_dir(section, folder), name)
-    if not path:
-        abort(404)
-    os.remove(path)
-    rebuild()
-    return jsonify(ok=True)
-
-
-@app.route(f"/api/{SECTION_RULE}/preview", methods=["POST"])
-@admin_required
-def preview_page(section):
-    """Render a draft with zola itself, in a scratch copy of the site that
-    holds only this one page, and return the page body."""
-    content = str((request.get_json(silent=True) or {}).get("content") or "")
-    if len(content) > MAX_PAGE_CHARS:
-        return jsonify(error="That page is too long."), 413
-    scratch = PREVIEW_DIR
-    with BUILD_LOCK:
-        shutil.rmtree(os.path.join(scratch, "content"), ignore_errors=True)
-        draft_dir = os.path.join(scratch, "content", section, "preview")
-        os.makedirs(draft_dir, exist_ok=True)
-        shutil.copy(os.path.join(ROOT_DIR, "config.toml"), scratch)
-        shutil.copytree(
-            os.path.join(ROOT_DIR, "templates"),
-            os.path.join(scratch, "templates"),
-            dirs_exist_ok=True,
-        )
-        os.makedirs(os.path.join(scratch, "static", "icons"), exist_ok=True)
-        shutil.copy(
-            os.path.join(ROOT_DIR, "static", "icons", "phosphor-regular.json"),
-            os.path.join(scratch, "static", "icons"),
-        )
-        shutil.copy(
-            os.path.join(section_dir(section), "_index.md"), os.path.dirname(draft_dir)
-        )
-        write_markdown(
-            os.path.join(draft_dir, "_index.md"), folder_meta(section, "preview", 0), ""
-        )
-        write_markdown(
-            os.path.join(draft_dir, "draft.md"),
-            {"title": "preview", "weight": 0},
-            content,
-        )
-        zola(["build"], scratch)
-        with open(
-            os.path.join(scratch, "public", section, "preview", "draft", "index.html"),
-            encoding="utf-8",
-        ) as f:
-            html = f.read()
-    match = re.search(r"<!--content-start-->(.*)<!--content-end-->", html, re.S)
-    return jsonify(html=match.group(1) if match else "")
 
 
 def load_todos() -> list:
@@ -1347,6 +779,43 @@ def notes_delete(nid):
     return jsonify(ok=True)
 
 
+# Story pages are written in Nextcloud (the Story folder) and built by Quartz into data/story;
+# see /root/story. Quartz links to pages without the .html ending.
+STORY_DIR = os.path.join(DATA_DIR, "story")
+# addresses of the story pages before the move
+OLD_STORY = {
+    "origins/welcome": "",
+    "origins/hong-kong": "Origins/Growing-up-in-Hong-Kong",
+    "origins/contact": "Origins/Contact-me",
+    "origins": "Origins/",
+}
+
+
+@app.route("/story")
+@app.route("/story/")
+@app.route("/story/<path:path>")
+def story(path=""):
+    target = os.path.normpath(os.path.join(STORY_DIR, path))
+    if not target.startswith(STORY_DIR):
+        abort(404)
+    # pages link to each other relatively, so a folder needs its closing slash
+    if os.path.isdir(target) and not request.path.endswith("/"):
+        return redirect(request.path + "/", code=301)
+    for candidate in (
+        path,
+        path.rstrip("/") + ".html",
+        os.path.join(path, "index.html"),
+    ):
+        if candidate and os.path.isfile(os.path.join(STORY_DIR, candidate)):
+            return send_from_directory(STORY_DIR, candidate)
+    old = path.strip("/").lower()
+    if old in OLD_STORY:
+        return redirect("/story/" + OLD_STORY[old], code=301)
+    if os.path.isfile(os.path.join(STORY_DIR, "404.html")):
+        return send_from_directory(STORY_DIR, "404.html"), 404
+    abort(404)
+
+
 # class notes moved to Nextcloud; old links land on the public share
 @app.route("/class")
 @app.route("/class/")
@@ -1358,11 +827,6 @@ def class_moved(_path=""):
 @app.route("/<path:path>")
 def public_catch_all(path):
     return public_file(path)
-
-
-if not os.path.exists(os.path.join(PUBLIC_DIR, "index.html")):
-    with suppress(BuildError):
-        rebuild()
 
 
 if __name__ == "__main__":

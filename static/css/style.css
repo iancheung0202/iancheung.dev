@@ -195,8 +195,6 @@ h6 {
 #header
 #header
 
-
-
 #header img {
   padding: 0;
   margin: 0;
@@ -393,7 +391,6 @@ h6 {
     align-items: center;
   }
 }
-
 
 /**
 * Header Top (every page except home; home folds into it on the way out)
@@ -625,7 +622,6 @@ body.page .site-main { padding-top: 110px; animation: page-in 0.25s ease both; }
   opacity: 1;
   pointer-events: auto;
 }
-
 
 .footer span {
   background: none;

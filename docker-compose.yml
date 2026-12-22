@@ -9,5 +9,4 @@ services:
       - "8085:8085"
     env_file: .env
     volumes:
-      - ./content:/app/content
       - ./data:/app/data

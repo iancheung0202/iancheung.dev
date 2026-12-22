@@ -11,7 +11,7 @@ fi
 
 git fetch -q origin main
 git merge --ff-only origin/main || {
-  echo "cannot fast-forward: commit or stash the local changes on the VPS (story pages?) first"
+  echo "cannot fast-forward: commit or stash the local changes on the VPS first"
   exit 1
 }
 

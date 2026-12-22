@@ -6,7 +6,7 @@
   --font-display: "Poppins", sans-serif;              /* name, nav, page titles, headings */
   --font-section: "Crowd Pleaser", sans-serif;        /* big section titles ("ABOUT ME") only */
   --font-body: "Open Sans", sans-serif;               /* paragraphs, lists, tables, buttons */
-  --font-tree: "Atkinson Hyperlegible Next VF", var(--font-body); /* explorer page names */
+  --font-tree: "Atkinson Hyperlegible Next VF", var(--font-body); /* file and page names */
   --font-hand: "Caveat", cursive;                     /* anything handwritten: sticky notes */
   --font-stamp: "Doto", "Courier New", monospace;     /* timestamps, photo captions, codes */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* code, nerd mode */
