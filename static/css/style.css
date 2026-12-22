@@ -948,3 +948,8 @@ button,
 .now-message-note[data-kind="ok"] { color: var(--accent); }
 .now-message-note[data-kind="err"] { color: rgb(206, 62, 62); }
 .now-role::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--role); flex: none; }
+
+/* home: six nav links must clear the activity card on narrower desktops */
+@media (min-width: 992px) and (max-width: 1199px) {
+  #header:not(.header-top) .navbar li+li { margin-left: 18px; }
+}

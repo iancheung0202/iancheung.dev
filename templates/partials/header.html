@@ -20,11 +20,15 @@
             <li><a class="non-nav-link page{% if here is starting_with("/story/") %} active{% endif %}" href="/story/" id="nav-story" data-pitch="E4">story</a></li>
             {%- endif %}
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page{% if here is starting_with("/wall/") %} active{% endif %}" href="/wall/" id="nav-notes" data-pitch="G4">wall</a></li>
+            <li><a class="non-nav-link page{% if here is starting_with("/wall/") %} active{% endif %}" href="/wall/" id="nav-notes" data-pitch="D4">wall</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="nav-link page" href="https://cloud.iancheung.dev/s/class" id="nav-class" data-pitch="Bb4">class</a></li>
+            <li><a class="nav-link page" href="https://cloud.iancheung.dev/s/class" id="nav-class" data-pitch="E4">class</a></li>
             <li class="nav-divider page">/</li>
-            <li><a class="non-nav-link page" href="/resume.pdf" data-pitch="C5" id="resume-nav-link">resume</a></li>
+            <li><a class="non-nav-link page{% if here is starting_with("/colophon/") %} active{% endif %}" href="/colophon/" id="nav-colophon" data-pitch="F#4">colophon</a></li>
+            <li class="nav-divider page">/</li>
+            <li><a class="non-nav-link page" href="https://home.iancheung.dev" id="nav-tools" data-pitch="G#4" target="_blank" rel="noopener">tools</a></li>
+            <li class="nav-divider page">/</li>
+            <li><a class="non-nav-link page" href="/resume.pdf" data-pitch="A#4" id="resume-nav-link" target="_blank" rel="noopener">resume</a></li>
           </ul>
           <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Menu" aria-expanded="false">{{ ui::icon(name="list", class="when-closed") }}{{ ui::icon(name="x", class="when-open") }}</button>
         </nav>

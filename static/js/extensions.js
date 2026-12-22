@@ -509,13 +509,14 @@
      */
     toggleLightDarkButton.setAttribute('data-tip', 'Enable Dark Mode');
 
+    // Nav links play a whole-tone scale left to right: C in light mode, B-flat in dark mode.
     const PITCHES = {
-        light: { home: 'C4', story: 'E4', notes: 'G4', class: 'Bb4', resume: 'C5' },
-        dark: { home: 'B3', story: 'Eb4', notes: 'Gb4', class: 'A4', resume: 'B4' }
+        light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5'],
+        dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4', 'Bb4']
     };
     const CHORDS = {
         light: ["C3", "G3", "C4"],
-        dark: ["B2", "Gb3", "B3"]
+        dark: ["Bb2", "F3", "Bb3"]
     };
 
     window.applyTheme = function(isDark, playTone = false) {
@@ -535,12 +536,7 @@
             });
         }
 
-        const pitches = PITCHES[mode];
-        select('#home')?.setAttribute('data-pitch', pitches.home);
-        select('#nav-story')?.setAttribute('data-pitch', pitches.story);
-        select('#nav-notes')?.setAttribute('data-pitch', pitches.notes);
-        select('#nav-class')?.setAttribute('data-pitch', pitches.class);
-        select('#resume-nav-link')?.setAttribute('data-pitch', pitches.resume);
+        document.querySelectorAll('#navbar a[data-pitch]').forEach((a, i) => a.setAttribute('data-pitch', PITCHES[mode][i % PITCHES[mode].length]));
 
     };
 
