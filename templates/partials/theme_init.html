@@ -1,5 +1,25 @@
 <script>
   (function () {
+    // theme, nerd mode and music are shared with cloud.iancheung.dev through one cookie
+    var KEYS = ['theme', 'nerd', 'music'];
+    function writePrefs() {
+      try {
+        var out = [];
+        KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v) out.push(k + '=' + v); });
+        document.cookie = 'ic_prefs=' + encodeURIComponent(out.join('&')) + '; domain=.iancheung.dev; path=/; max-age=31536000; SameSite=Lax; Secure';
+      } catch (e) {}
+    }
+    try {
+      var c = document.cookie.match(/(?:^|; )ic_prefs=([^;]*)/);
+      if (c) decodeURIComponent(c[1]).split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        if (i > 0 && KEYS.indexOf(kv.slice(0, i)) >= 0) localStorage.setItem(kv.slice(0, i), kv.slice(i + 1));
+      });
+      else writePrefs();
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('#btn-code, #btn-play, #toggle-button')) setTimeout(writePrefs, 0);
+      });
+    } catch (e) {}
     try {
       var theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
