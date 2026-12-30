@@ -224,8 +224,18 @@ article { font-size: 14px; line-height: 1.7; }
 // the table of contents keeps its own height (up to a third of the sidebar) and the page list takes the rest
 @media (min-width: 800px) {
   .sidebar.left .toc { flex: 0 0 auto; max-height: 35%; }
-  .sidebar.left .explorer { flex: 0 1 auto; min-height: 3rem; }
+  .sidebar.left .explorer:not(.collapsed) { flex: 0 1 auto; min-height: 3rem; }
+  // the "Pages" heading closes the list
+  .sidebar.left .explorer.collapsed { flex: 0 0 auto; }
+  .sidebar.left .explorer.collapsed .explorer-content { display: none; }
 }
+// folders are bold, the pages inside them are not
+.explorer-content li > a { font-weight: 400; }
+.explorer .explorer-content a.active { font-weight: 600; }
+// the pencil that opens the note in Nextcloud: there, but quiet
+.content-meta > span:has(+ .ic-edit)::after { content: "" !important; }
+.content-meta .ic-edit { margin-left: 2px; color: var(--ic-ink-faint); opacity: 0.45; vertical-align: -1px; background: none; }
+.content-meta .ic-edit:hover { opacity: 1; color: var(--secondary); }
 // on a phone the open page list covers the screen; its button moves to the top corner so it is not on top of a row
 @media (max-width: 800px) {
   .explorer:not(.collapsed) .mobile-explorer { position: fixed; top: 76px; left: 16px; }

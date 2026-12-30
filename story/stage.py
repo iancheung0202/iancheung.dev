@@ -14,9 +14,11 @@ import os
 import shutil
 import subprocess
 import sys
+from urllib.parse import quote
 
 TAG = "Published"
 ROOT = "files/Story"
+CLOUD = "https://cloud.iancheung.dev"
 SQL = f"""
 SELECT f.fileid, f.path,
        EXISTS (SELECT 1 FROM oc_systemtag_object_mapping m JOIN oc_systemtag t ON t.id = m.systemtagid
@@ -42,12 +44,14 @@ def tagged_paths():
         text=True,
         check=True,
     ).stdout
-    tagged = set()
+    tagged, ids = set(), {}
     for line in out.splitlines():
-        _, path, has_tag = line.split("\t")
+        fileid, path, has_tag = line.split("\t")
+        rel = path[len(ROOT) :].strip("/")
+        ids[rel] = fileid
         if has_tag == "1":
-            tagged.add(path[len(ROOT) :].strip("/"))
-    return tagged
+            tagged.add(rel)
+    return tagged, ids
 
 
 def published(rel, tagged):
@@ -57,8 +61,16 @@ def published(rel, tagged):
     )
 
 
-def with_title(text, title):
+def edit_url(rel, fileid):
+    """Where the note opens for editing in Nextcloud (only its owner can sign in there)."""
+    folder = "/".join(["", "Story"] + rel.split("/")[:-1])
+    return f"{CLOUD}/apps/files/files/{fileid}?dir={quote(folder)}&editing=false&openfile=true"
+
+
+def with_title(text, title, edit=None):
     line = 'title: "%s"\n' % title.replace("\\", "\\\\").replace('"', '\\"')
+    if edit:
+        line += 'editUrl: "%s"\n' % edit
     if text.startswith("---\n"):
         end = text.find("\n---", 4)
         head = text[4 : end + 1] if end != -1 else ""
@@ -70,7 +82,7 @@ def with_title(text, title):
 
 
 def main(src, dest):
-    tagged = tagged_paths()
+    tagged, ids = tagged_paths()
     notes, others = [], []
     for folder, dirs, files in os.walk(src):
         dirs.sort()
@@ -96,7 +108,9 @@ def main(src, dest):
         if rel in notes:
             title = os.path.splitext(os.path.basename(rel))[0]
             with open(source, encoding="utf-8") as f:
-                text = with_title(f.read(), title)
+                text = with_title(
+                    f.read(), title, edit_url(rel, ids[rel]) if rel in ids else None
+                )
             with open(target, "w", encoding="utf-8") as f:
                 f.write(text)
         else:

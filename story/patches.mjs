@@ -40,12 +40,57 @@ patch(
 // The site's favicon instead of Quartz's.
 patch("quartz/components/Head.tsx", `joinSegments(baseDir, "static/icon.png")`, `"/img/favicon.png"`)
 
-// Quartz scrolls the current note into view in the page list, which also scrolled the whole
-// page down past the top of the note.
+// Quartz restores the page list's last scroll position, or scrolls the whole page to bring the
+// current note into view. Here the list keeps its position when the current note is visible in
+// it, and otherwise scrolls (the list only) so that note sits in the middle.
 patch(
   "quartz/components/scripts/explorer.inline.ts",
-  `activeElement.scrollIntoView({ behavior: "smooth" })`,
-  `explorerUl.scrollTop = Math.max(0, (activeElement as HTMLElement).offsetTop - explorerUl.clientHeight / 2)`,
+  `    const scrollTop = sessionStorage.getItem("explorerScrollTop")
+    if (scrollTop) {
+      explorerUl.scrollTop = parseInt(scrollTop)
+    } else {
+      // try to scroll to the active element if it exists
+      const activeElement = explorerUl.querySelector(".active")
+      if (activeElement) {
+        activeElement.scrollIntoView({ behavior: "smooth" })
+      }
+    }`,
+  `    const scrollTop = sessionStorage.getItem("explorerScrollTop")
+    if (scrollTop) explorerUl.scrollTop = parseInt(scrollTop)
+    const showActive = () => {
+      const activeElement = explorerUl.querySelector(".active")
+      if (!activeElement) return
+      const item = activeElement.getBoundingClientRect()
+      const list = explorerUl.getBoundingClientRect()
+      if (list.height === 0) return
+      if (item.top < list.top || item.bottom > list.bottom - 50) {
+        explorerUl.scrollTop += item.top - list.top - list.height / 2 + item.height / 2
+      }
+    }
+    showActive()
+    setTimeout(showActive, 300)`,
+)
+
+// A small pencil after the date and reading time opens the note in Nextcloud, for its owner.
+patch(
+  "quartz/components/ContentMeta.tsx",
+  `      return (
+        <p show-comma={options.showComma} class={classNames(displayClass, "content-meta")}>
+          {segments}
+        </p>`,
+  `      const editUrl = fileData.frontmatter?.editUrl as string | undefined
+      return (
+        <p show-comma={options.showComma} class={classNames(displayClass, "content-meta")}>
+          {segments}
+          {editUrl && (
+            <a class="ic-edit" href={editUrl} target="_blank" rel="noopener nofollow" aria-label="Edit this page" title="Edit">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </a>
+          )}
+        </p>`,
 )
 
 // The footer sits below the page grid, not inside it: the page list stays pinned for the whole
