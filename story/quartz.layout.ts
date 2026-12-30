@@ -11,7 +11,14 @@ export const sharedPageComponents: SharedLayout = {
 const left = [
   Component.SectionHeading(),
   Component.Search(),
-  Component.Explorer({ title: "Pages", folderDefaultState: "open", useSavedState: false }),
+  // folders start closed (the one holding the current page opens), a click on a folder's name or arrow
+  // opens or closes it, and the folders a visitor opened stay open as they move between pages
+  Component.Explorer({
+    title: "Pages",
+    folderDefaultState: "collapsed",
+    folderClickBehavior: "collapse",
+    useSavedState: true,
+  }),
   Component.DesktopOnly(Component.TableOfContents()),
 ]
 

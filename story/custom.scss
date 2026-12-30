@@ -214,6 +214,35 @@ article { font-size: 14px; line-height: 1.7; }
 .explorer .explorer-content a { color: var(--ic-ink-muted); opacity: 1; }
 .explorer .explorer-content a:hover { color: var(--ic-ink); }
 .explorer .explorer-content a.active { color: var(--secondary); font-weight: 700; }
+// Quartz stops the wheel at every nested list, and a closed or short folder cannot scroll, so the wheel did nothing
+.explorer-content ul ul { overscroll-behavior: auto; }
+.explorer-content > ul, .toc-content { scrollbar-width: thin; scrollbar-color: var(--lightgray) transparent; }
+.explorer-content > ul::-webkit-scrollbar, .toc-content::-webkit-scrollbar { width: 6px; }
+.explorer-content > ul::-webkit-scrollbar-thumb, .toc-content::-webkit-scrollbar-thumb { background: var(--lightgray); border-radius: 3px; }
+.explorer-content > ul::-webkit-scrollbar-track, .toc-content::-webkit-scrollbar-track { background: transparent; }
+.explorer-content > ul::-webkit-scrollbar-button, .toc-content::-webkit-scrollbar-button { display: none; }
+// the table of contents keeps its own height (up to a third of the sidebar) and the page list takes the rest
+@media (min-width: 800px) {
+  .sidebar.left .toc { flex: 0 0 auto; max-height: 35%; }
+  .sidebar.left .explorer { flex: 0 1 auto; min-height: 3rem; }
+}
+// on a phone the open page list covers the screen; its button moves to the top corner so it is not on top of a row
+@media (max-width: 800px) {
+  .explorer:not(.collapsed) .mobile-explorer { position: fixed; top: 76px; left: 16px; }
+  .explorer .explorer-content { padding: 6.5rem 16px 2rem; }
+}
+// a folder's name starts where the names of the pages inside it start
+.explorer .folder-icon { width: 12px; margin-right: 8px; }
+.explorer-content .folder-outer > ul { margin-left: 5px; padding-left: 14px; }
+.explorer-content > ul > li > a { padding-left: 20px; }
+.explorer-content li > a { display: block; padding: 2px 0; line-height: 1.5; }
+.explorer .folder-container { padding: 2px 0; cursor: pointer; }
+.explorer .folder-container div > button { flex: 1; }
+.explorer .folder-container div { flex: 1; min-width: 0; }
+.explorer .folder-container div > button span { color: var(--ic-ink); line-height: 1.5; }
+.explorer .folder-container:hover div > button span, .explorer .folder-container:hover .folder-icon { color: var(--secondary); }
+.explorer .folder-icon { color: var(--ic-ink-faint); }
+.explorer-content .folder-outer { transition-duration: 0.2s; }
 .search > .search-button { background: transparent; border: 1px solid var(--lightgray); border-radius: 6px; }
 h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 a.internal { background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
