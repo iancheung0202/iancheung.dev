@@ -74,7 +74,7 @@ icon = "bicycle"
 href = "https://www.strava.com/athletes/126909167"
 +++
 
-Hi! I'm a <span id="fullstack-text" tabindex="0">full-stack developer</span>, data engineer, and <span id="social-media-manager-text" tabindex="0">social media manager</span> from Hong Kong. I'm currently studying <span id="applied-math-text" tabindex="0">Applied Mathematics and Data Science at the University of California, Berkeley</span>.
+Hi! I'm a <span id="fullstack-text" tabindex="0">software and systems engineer</span> from Hong Kong, and the IT Manager for logistics and operations at Berkeley Math Tournament. I'm currently studying <span id="applied-math-text" tabindex="0">Applied Mathematics and Data Science at the University of California, Berkeley</span>.
 
 My goal is to build systems that I or people can actually use. I've worked on <span id="discord-bots-text" tabindex="0">Discord</span> bots, data analysis, personal and client websites like this one. Automating tasks is my cup of tea! 🍵
 

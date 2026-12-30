@@ -511,8 +511,8 @@
 
     // Nav links play a whole-tone scale left to right: C in light mode, B-flat in dark mode.
     const PITCHES = {
-        light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5'],
-        dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4', 'Bb4']
+        light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4'],
+        dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4']
     };
     const CHORDS = {
         light: ["C3", "G3", "C4"],
@@ -582,8 +582,7 @@
             ['#applied-math-text', ['#linkedin-icon-link']],
             ['#reach-out-text', ['#email-icon-link']],
             ['#discord-bots-text', ['#discord-icon-link']],
-            ['#social-media-manager-text', ['#discord-icon-link', '#youtube-icon-link', '#instagram-icon-link']],
-            ['#fullstack-text', ['#github-icon-link', '#homelab-nav-link']],
+            ['#fullstack-text', ['#github-icon-link', '#nav-work']],
         ];
 
         hoverGroups.forEach(([triggerSelector, targetSelectors]) => {

@@ -5,7 +5,7 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [Component.SiteHeader()],
   afterBody: [],
-  footer: Component.Spacer(),
+  footer: Component.SiteFooter(),
 }
 
 const left = [

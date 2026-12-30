@@ -1,0 +1,33 @@
+{% set commit = get_env(name="BUILD_COMMIT", default="") %}
+{% set built = get_env(name="BUILD_DATE", default="") %}
+<footer class="site-foot">
+  <span id="photo-filename" class="site-foot-photo"></span>
+  <nav class="site-foot-links" aria-label="More">
+    <button type="button" class="site-foot-group" data-name="archives" aria-expanded="false">archives</button><span class="site-foot-open" hidden>{% for n in config.extra.archives %} / <a href="/archive/{{ n }}/">v{{ n }}</a>{% endfor %}</span>
+    {%- for item in config.extra.footer %} / {% if item.links -%}
+    <button type="button" class="site-foot-group" data-name="{{ item.name }}" aria-expanded="false">{{ item.name }}</button><span class="site-foot-open" hidden>{% for l in item.links %} / <a href="{{ l.1 }}"{% if l.1 is starting_with("http") %} target="_blank" rel="noopener"{% endif %}>{{ l.0 }}</a>{% endfor %}</span>
+    {%- else -%}
+    <a href="{{ item.href }}"{% if item.href is starting_with("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a>
+    {%- endif %}{% endfor %}
+  </nav>
+  <a class="site-foot-version" href="{{ config.extra.repo }}" target="_blank" rel="noopener" aria-label="Source code">v{{ config.extra.archives | length + 1 }}{% if commit %}@{{ commit }}{% endif %}{% if built %}<span class="site-foot-date"> ({{ built }})</span>{% endif %}</a>
+</footer>
+<script>
+  // a group ("archives", "tools", "server") opens its links in place and turns into "x"; one group open at a time
+  (function () {
+    var groups = document.querySelectorAll('.site-foot-group');
+    function set(b, open) {
+      b.nextElementSibling.hidden = !open;
+      b.textContent = open ? 'x' : b.dataset.name;
+      b.setAttribute('aria-expanded', open);
+      b.setAttribute('aria-label', open ? 'Close ' + b.dataset.name : b.dataset.name);
+    }
+    groups.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.nextElementSibling.hidden;
+        groups.forEach(function (g) { set(g, false); });
+        set(b, open);
+      });
+    });
+  })();
+</script>

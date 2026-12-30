@@ -23,11 +23,13 @@ done
 expect 200 /
 expect 200 /story/
 expect 200 /wall/
+expect 200 /work/
 expect 302 /class/
 expect 200 /colophon/
 expect 200 /css/style.css
 expect 200 /api/notes
 expect 200 /api/activity
+expect 200 /api/build
 expect 404 /this-page-does-not-exist
 
 body=$(curl -s --max-time 10 "$base/")

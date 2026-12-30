@@ -4,7 +4,7 @@
 <h2 class="section-heading">how it's made</h2>
 <div class="section-blurb"><p>{{ page.description }}</p></div>
 
-<article class="prose">
+<article class="prose colophon">
   {{ page.content | safe }}
 </article>
 {% endblock content %}
@@ -65,7 +65,18 @@
     document.querySelectorAll('time[data-built]').forEach(function (el) {
       el.textContent = new Date(el.dateTime).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     });
-    function all() { scale(); track(); photo(); }
+    function foot() {
+      var groups = [], archives = 0;
+      document.querySelectorAll('.site-foot-group').forEach(function (b) {
+        groups.push(b.dataset.name);
+        if (b.dataset.name === 'archives') archives = b.nextElementSibling.querySelectorAll('a').length;
+      });
+      if (groups.length) set('foot-groups', groups.length > 1 ? groups.slice(0, -1).join(', ') + ' and ' + groups[groups.length - 1] : groups[0]);
+      if (archives) set('archives', word(archives));
+      var v = document.querySelector('.site-foot-version');
+      if (v) set('version', v.textContent.replace(/\s+/g, ' ').trim());
+    }
+    function all() { scale(); track(); photo(); foot(); }
     all();
     window.addEventListener('load', function () { all(); setTimeout(all, 1500); });
     new MutationObserver(scale).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

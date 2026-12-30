@@ -15,10 +15,18 @@ git merge --ff-only origin/main || {
   exit 1
 }
 
+# the footer line shows which commit this copy was built from
+BUILD_COMMIT=$(git rev-parse --short HEAD)
+BUILD_DATE=$(git log -1 --format=%cd --date=format:%Y.%m.%d)
+export BUILD_COMMIT BUILD_DATE
+
 docker compose up -d --build
 
 if scripts/smoke.sh http://localhost:8085; then
   echo "deployed $(git rev-parse --short HEAD)"
+  # the class page and the story pages carry the same header and footer line
+  cloud/deploy.sh || echo "class page files not updated"
+  story/build.sh image || echo "story pages not rebuilt"
   docker image prune -f >/dev/null
   exit 0
 fi

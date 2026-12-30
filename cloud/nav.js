@@ -52,11 +52,50 @@
   }
   var STORY_NAV = true; // false leaves the story link out of the header
   // name, address, opens in a new tab
-  var LINKS = [['home', SITE + '/'], ['story', SITE + '/story/'], ['wall', SITE + '/wall/'], ['class', '/s/class'],
-               ['colophon', SITE + '/colophon/'], ['tools', 'https://home.iancheung.dev', true], ['resume', SITE + '/resume.pdf', true]];
-  // Hovering the links plays a whole-tone scale left to right: C in light mode, B-flat in dark mode.
-  var SCALE = { light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4', 'C5'], dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4', 'Bb4'] };
+  var LINKS = [['home', SITE + '/'], ['work', SITE + '/work/'], ['story', SITE + '/story/'], ['wall', SITE + '/wall/'],
+               ['class', '/s/class'], ['resume', SITE + '/resume.pdf', true]];
+  var SCALE = { light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4'], dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4'] };
   if (!STORY_NAV) LINKS = LINKS.filter(function (l) { return l[0] !== 'story'; });
+
+  /* ---------- footer line, the same one as on iancheung.dev (templates/partials/footer.html) ---------- */
+  // Nextcloud's content policy stops this page asking iancheung.dev, so deploy.sh writes the site's /api/build answer in here.
+  var BUILD = /*BUILD*/null/*BUILD*/;
+  if (BUILD && !document.querySelector('.ic-foot')) (function (b) {
+    var foot = document.createElement('div'); // not <footer>: Nextcloud styles that tag
+    foot.setAttribute('role', 'contentinfo');
+    foot.className = 'ic-foot';
+    var abs = function (h) { return h.charAt(0) === '/' ? SITE + h : h; };
+    var a = function (name, href) {
+      return '<a href="' + abs(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + name + '</a>';
+    };
+    foot.innerHTML = '<nav aria-label="More">' + b.footer.map(function (it) {
+      if (!it.links) return a(it.name, it.href);
+      return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
+        '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
+    }).join(' / ') + '</nav><a class="ic-foot-version" href="' + b.repo + '" target="_blank" rel="noopener" aria-label="Source code">v' + b.version +
+      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a>';
+    // a group opens its links in place and turns into "x"; one group open at a time
+    var groups = foot.querySelectorAll('.ic-foot-group');
+    var set = function (g, open) {
+      g.nextElementSibling.hidden = !open;
+      g.textContent = open ? 'x' : g.dataset.name;
+      g.setAttribute('aria-expanded', open);
+      g.setAttribute('aria-label', open ? 'Close ' + g.dataset.name : g.dataset.name);
+    };
+    groups.forEach(function (g) {
+      g.addEventListener('click', function () {
+        var open = g.nextElementSibling.hidden;
+        groups.forEach(function (o) { set(o, false); });
+        set(g, open);
+      });
+    });
+    body.appendChild(foot);
+    body.classList.add('ic-has-foot');
+    // the list above it ends where the footer starts, however many lines the footer takes
+    var fit = function () { body.style.setProperty('--ic-foot-h', foot.offsetHeight + 'px'); };
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(foot);
+  })(BUILD);
 
   var header = document.getElementById('header');
   var btnCode, btnPlay, btnTheme, nav;
@@ -111,7 +150,7 @@
   nav.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('mouseenter', function () {
       if (!synth) return;
-      try { synth.triggerAttackRelease(SCALE[isDark() ? 'dark' : 'light'][+a.dataset.i % 7], '16n'); } catch (e) {}
+      try { synth.triggerAttackRelease(SCALE[isDark() ? 'dark' : 'light'][+a.dataset.i % SCALE.light.length], '16n'); } catch (e) {}
     });
   });
 

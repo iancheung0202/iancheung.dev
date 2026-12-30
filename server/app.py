@@ -11,6 +11,7 @@ import re
 import struct
 import threading
 import time
+import tomllib
 import urllib.error
 import urllib.request
 import uuid
@@ -698,6 +699,26 @@ def colophon_facts():
         python=platform.python_version(),
         flask=importlib.metadata.version("flask"),
     )
+
+
+@app.route("/api/build")
+def build_facts():
+    """What the footer line shows. The class page on cloud.iancheung.dev reads it too."""
+    with open(os.path.join(ROOT_DIR, "config.toml"), "rb") as f:
+        extra = tomllib.load(f)["extra"]
+    archives = {
+        "name": "archives",
+        "links": [[f"v{n}", f"/archive/{n}/"] for n in extra["archives"]],
+    }
+    response = jsonify(
+        version=len(extra["archives"]) + 1,
+        repo=extra["repo"],
+        footer=[archives] + extra["footer"],
+        commit=os.getenv("BUILD_COMMIT", ""),
+        date=os.getenv("BUILD_DATE", ""),
+    )
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
 
 @app.route("/api/notes")

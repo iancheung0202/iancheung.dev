@@ -8,3 +8,34 @@ hard_link_static = false
 [extra]
 # false leaves the story link out of the header; /story stays reachable by its address
 story_nav = true
+# the footer line. `archives` are the earlier versions kept in static/archive/<n>/, so this site is the next number.
+repo = "https://github.com/iancheung0202/iancheung.dev"
+archives = ["1", "2", "3", "4"]
+
+# after "archives": a plain link has `href`, a group has `links` and opens in place
+[[extra.footer]]
+name = "tools"
+links = [
+  ["todo", "/todo"],
+  ["cloud", "https://cloud.iancheung.dev"],
+  ["files", "https://files.iancheung.dev"],
+  ["paste", "https://p.iancheung.dev"],
+  ["send", "https://f.iancheung.dev"],
+]
+
+[[extra.footer]]
+name = "server"
+links = [
+  ["nginx", "https://nginx.iancheung.dev"],
+  ["grafana", "https://grafana.fischl.app"],
+  ["prometheus", "https://prometheus.fischl.app"],
+  ["ntfy", "https://ntfy.iancheung.dev"],
+]
+
+[[extra.footer]]
+name = "colophon"
+href = "/colophon/"
+
+[[extra.footer]]
+name = "status"
+href = "https://status.iancheung.dev"
