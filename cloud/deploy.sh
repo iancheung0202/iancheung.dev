@@ -8,6 +8,7 @@ t = str(int(time.time()))
 # the footer line: same links and version as the site is serving now
 build = urllib.request.urlopen("http://localhost:8085/api/build").read().decode()
 nav = open("nav.js").read().replace("/*BUILD*/null/*BUILD*/", build)
+nav = nav.replace("/*PHOTOS*/null/*PHOTOS*/", open("../static/img/bg/manifest.json").read().strip())
 css = open("base.css").read() + "\n" + open("fonts.css").read()
 json.dump({"apps": {"theming_customcss": {"customcss": css, "cachebuster": t},
                     "jsloader": {"snippet": nav, "cachebuster": t}}}, open("imp.json", "w"))

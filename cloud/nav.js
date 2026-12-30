@@ -128,7 +128,8 @@
       var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       var c = document.cookie.match(/(?:^|; )ic_photo=([^;]*)/);
       if (c && !(entry && entry.type === 'reload')) return show(decodeURIComponent(c[1]), true);
-      fetch(ASSETS + 'bg/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
+      // Nextcloud does not serve .json from its themes folder, so deploy.sh writes the list of photos in here
+      Promise.resolve(/*PHOTOS*/null/*PHOTOS*/).then(function (list) {
         if (!Array.isArray(list) || !list.length) return;
         var file = list[Math.floor(Math.random() * list.length)];
         var img = new Image();
