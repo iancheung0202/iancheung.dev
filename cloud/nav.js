@@ -68,7 +68,7 @@
     var a = function (name, href) {
       return '<a href="' + abs(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + name + '</a>';
     };
-    foot.innerHTML = '<nav aria-label="More">' + b.footer.map(function (it) {
+    foot.innerHTML = '<span class="ic-foot-photo"></span><nav aria-label="More">' + b.footer.map(function (it) {
       if (!it.links) return a(it.name, it.href);
       return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
         '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
@@ -113,6 +113,32 @@
       }).join('') + '</ul><button type="button" class="ic-burger" aria-label="Menu" aria-expanded="false">' + icon('list', 'ic-when-closed') + icon('x', 'ic-when-open') + '</button></nav>';
     header.appendChild(bar);
     header.classList.add('ic-ready');
+    // the same photo as iancheung.dev's header; deploy.sh copies the photos to ASSETS + 'bg/'
+    (function () {
+      var el = document.createElement('div');
+      el.className = 'ic-photo';
+      header.insertBefore(el, bar);
+      var show = function (file, instant) {
+        el.style.backgroundImage = "url('" + ASSETS + 'bg/' + encodeURIComponent(file) + "')";
+        if (instant) el.classList.add('is-instant');
+        el.classList.add('is-visible');
+        var name = document.querySelector('.ic-foot-photo');
+        if (name) name.textContent = file.replace(/\.[^/.]+$/, '') + ' \uD83D\uDCF8';
+      };
+      var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var c = document.cookie.match(/(?:^|; )ic_photo=([^;]*)/);
+      if (c && !(entry && entry.type === 'reload')) return show(decodeURIComponent(c[1]), true);
+      fetch(ASSETS + 'bg/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
+        if (!Array.isArray(list) || !list.length) return;
+        var file = list[Math.floor(Math.random() * list.length)];
+        var img = new Image();
+        img.onload = function () {
+          document.cookie = 'ic_photo=' + encodeURIComponent(file) + '; domain=.iancheung.dev; path=/; SameSite=Lax; Secure';
+          show(file);
+        };
+        img.src = ASSETS + 'bg/' + encodeURIComponent(file);
+      }).catch(function () {});
+    })();
     btnCode = bar.querySelector('#ic-code'); btnPlay = bar.querySelector('#ic-play'); btnTheme = bar.querySelector('#ic-theme');
     nav = bar.querySelector('.ic-nav');
     var burger = bar.querySelector('.ic-burger');

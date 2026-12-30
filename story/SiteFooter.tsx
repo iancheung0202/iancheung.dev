@@ -5,6 +5,7 @@ import { QuartzComponent, QuartzComponentConstructor } from "./types"
 
 const SiteFooter: QuartzComponent = () => (
   <footer class="ic-foot">
+    <span class="ic-foot-photo"></span>
     <nav aria-label="More">
       <a href="/colophon/">colophon</a>
     </nav>

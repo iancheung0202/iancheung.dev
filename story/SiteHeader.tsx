@@ -7,6 +7,7 @@ import { QuartzComponent, QuartzComponentConstructor } from "./types"
 
 const SiteHeader: QuartzComponent = () => (
   <div class="ic-header">
+    <div class="ic-photo"></div>
     <div class="ic-bar">
       <div class="ic-name">
         <a class="ic-brand" href="/">Ian Cheung</a>

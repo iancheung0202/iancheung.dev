@@ -100,7 +100,12 @@
 #body-public #header > .header-start,
 #body-public #header > .header-end { display: none !important; }
 #body-public #header:not(.ic-ready)::before { content: "Ian Cheung"; font: 700 32px/80px "Poppins", sans-serif; color: #fff; }
-#body-public .ic-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; }
+/* the same photo as the site's header, darkened; nav.js picks it */
+#body-public #header .ic-photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease; }
+#body-public #header .ic-photo.is-visible { opacity: 1; }
+#body-public #header .ic-photo.is-instant { transition: none; }
+#body-public #header .ic-photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); }
+#body-public .ic-bar { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; }
 #body-public .ic-name { display: flex; align-items: center; }
 #body-public .ic-brand { font: 700 32px/1.2 "Poppins", sans-serif; color: #fff; white-space: nowrap; text-decoration: none; }
 #body-public .ic-tools { display: inline-flex; align-items: center; margin-left: 16px; }
@@ -287,9 +292,12 @@
 #body-public .ic-foot button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; margin: 0; min-height: 0; cursor: pointer; }
 #body-public .ic-foot a:hover, #body-public .ic-foot button:hover, #body-public .ic-foot button:focus-visible { opacity: 1; text-decoration: underline; }
 #body-public .ic-foot-version { grid-column: 3; justify-self: end; white-space: nowrap; }
+#body-public .ic-foot-photo { grid-column: 1; justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ic-ink-muted); opacity: 0.7; }
 @media (max-width: 760px) {
   #body-public .ic-foot { display: flex; flex-wrap: wrap; justify-content: center; }
-  #body-public .ic-foot nav { flex: 0 0 100%; }
+  #body-public .ic-foot { column-gap: 16px; }
+  #body-public .ic-foot nav { flex: 0 0 100%; order: -1; }
+  #body-public .ic-foot-photo { max-width: calc(100% - 170px); }
 }
 /* nav.js sets --ic-foot-h to the footer's real height */
 #body-public { --ic-foot-h: 64px; }

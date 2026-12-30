@@ -14,7 +14,7 @@ document.addEventListener("nav", async () => {
     var a = function (name, href) {
       return '<a href="' + abs(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + name + '</a>';
     };
-    foot.innerHTML = '<nav aria-label="More">' + b.footer.map(function (it) {
+    foot.innerHTML = '<span class="ic-foot-photo"></span><nav aria-label="More">' + b.footer.map(function (it) {
       if (!it.links) return a(it.name, it.href);
       return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
         '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
@@ -36,4 +36,35 @@ document.addEventListener("nav", async () => {
       });
     });
   })(build, "")
+  showPhoto()
+})
+
+// the header photo and its name in the footer; picked once, then kept from page to page
+let photo = document.documentElement.getAttribute("data-photo")
+function showPhoto() {
+  const el = document.querySelector(".ic-photo")
+  const name = document.querySelector(".ic-foot-photo")
+  if (!photo) return
+  if (el) {
+    el.style.backgroundImage = "url('/img/bg/" + encodeURIComponent(photo) + "')"
+    el.classList.add("is-visible")
+  }
+  if (name) name.textContent = photo.replace(/\.[^/.]+$/, "") + " \u{1F4F8}"
+}
+document.addEventListener("nav", async () => {
+  if (photo) return showPhoto()
+  try {
+    const list = await (await fetch("/img/bg/manifest.json")).json()
+    const pick = list[Math.floor(Math.random() * list.length)]
+    const img = new Image()
+    img.onload = () => {
+      photo = pick
+      try {
+        sessionStorage.setItem("bg-photo", pick)
+        document.cookie = "ic_photo=" + encodeURIComponent(pick) + "; domain=.iancheung.dev; path=/; SameSite=Lax; Secure"
+      } catch (e) {}
+      showPhoto()
+    }
+    img.src = "/img/bg/" + encodeURIComponent(pick)
+  } catch (e) {}
 })

@@ -55,6 +55,8 @@
             if (!Array.isArray(list) || !list.length) return;
             var filename = list[Math.floor(Math.random() * list.length)];
             try { sessionStorage.setItem('bg-photo', filename); } catch (e) {}
+            // the class page lives on another address and reads the choice from this cookie
+            document.cookie = 'ic_photo=' + encodeURIComponent(filename) + '; domain=.iancheung.dev; path=/; SameSite=Lax; Secure';
             var url = bgPath + encodeURIComponent(filename);
             var preloadImg = new Image();
             preloadImg.onload = function() {

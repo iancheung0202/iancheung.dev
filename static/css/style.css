@@ -970,8 +970,12 @@ button,
 
 .site-foot-photo { grid-column: 1; justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: inherit; letter-spacing: 0; color: var(--ink-muted); opacity: 0.7; text-shadow: none; }
 /* home: the same line along the bottom of the photo */
-.footer { padding: 0 20px 12px; }
-.footer .site-foot { max-width: none; padding: 0; color: rgba(255, 255, 255, 0.4); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+.footer { padding: 0 0 12px; }
+/* lines up with the hero's own column (Bootstrap's .container widths), as inner pages line up with theirs */
+@media (min-width: 992px) { .footer .site-foot { max-width: 960px; } }
+@media (min-width: 1200px) { .footer .site-foot { max-width: 1140px; } }
+@media (min-width: 1400px) { .footer .site-foot { max-width: 1320px; } }
+.footer .site-foot { padding: 0 12px; color: rgba(255, 255, 255, 0.4); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
 .footer .site-foot a, .footer .site-foot button, .footer .site-foot-photo { color: #fff; opacity: 0.8; text-shadow: inherit; }
 
 /* narrow: links on one line, then the photo's name and the version share the next */
