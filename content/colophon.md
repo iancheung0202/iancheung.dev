@@ -36,7 +36,7 @@ There are <span data-live="buttons">a few</span> of them in the header on every 
 - **Music** plays a track and throws confetti. Right now the track is <span data-live="track">one of mine</span>. In December it turns into Jingle Bells.
 - **Dark mode** is dark mode. Pretty self explanatory.
 
-## Header
+## The header
 
 Click anywhere on a page once *(browsers do not let a website make sound before that)*, then move your mouse across the nav links. From left to right they play a **C whole-tone scale** in light mode and a **B-flat whole-tone scale** in dark mode, one note per link. Switching modes plays three notes too. The sounds are made by [Tone.js](https://tonejs.github.io/).
 
@@ -50,7 +50,7 @@ The icons are [Phosphor](https://phosphoricons.com/). The emojis are, well, unic
 
 Every note on the [wall](/wall/) is drawn by someone I know, using [js-draw](https://github.com/personalizedrefrigerator/js-draw). To leave one you need a <span data-live="code-digits">short</span>-digit code from me, which changes every <span data-live="code-every">so often</span> and only works once. Feel free to ask me for the code! I will happily give it to you.
 
-## Footer
+## The footer
 
 The words in bold expand when you click them: <span data-live="foot-groups">a few of them</span>. The rest are ordinary links.
 
