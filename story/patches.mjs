@@ -47,3 +47,13 @@ patch(
   `activeElement.scrollIntoView({ behavior: "smooth" })`,
   `explorerUl.scrollTop = Math.max(0, (activeElement as HTMLElement).offsetTop - explorerUl.clientHeight / 2)`,
 )
+
+// The footer sits below the page grid, not inside it: the page list stays pinned for the whole
+// height of the grid, so a footer inside it was drawn over the list at the end of a note.
+patch(
+  "quartz/components/renderPage.tsx",
+  `            <Footer {...componentData} />
+          </Body>`,
+  `          </Body>
+          <Footer {...componentData} />`,
+)

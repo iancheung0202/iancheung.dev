@@ -102,7 +102,10 @@
       menu.classList.remove('flip', 'up')
       const r = menu.querySelector('.social-dropdown-menu').getBoundingClientRect()
       if (r.right > window.innerWidth - 8) menu.classList.add('flip')
-      if (r.bottom > window.innerHeight - 8) menu.classList.add('up')
+      // the footer line counts as the bottom edge, so the list never opens over it
+      const foot = document.querySelector('.site-foot')
+      const floor = foot && foot.offsetParent ? Math.min(window.innerHeight, foot.getBoundingClientRect().top) : window.innerHeight
+      if (r.bottom > floor - 8) menu.classList.add('up')
     }
     menu.querySelector('a').setAttribute('aria-expanded', open)
   }

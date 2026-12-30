@@ -1002,3 +1002,9 @@ button,
   body > .footer { position: absolute; top: auto; bottom: 0; padding: 0 16px 24px; }
   #header:not(.header-top) > .container.hero { padding-bottom: 96px; }
 }
+/* short desktop windows (a zoomed-in browser): the same, so the hero is never cut off or drawn under the footer line */
+@media (min-width: 992px) and (max-height: 660px) {
+  #header:not(.header-top) { height: auto; min-height: 100vh; }
+  #header:not(.header-top) > .container.hero { padding-top: 28px; padding-bottom: 84px; }
+  body > .footer { position: absolute; top: auto; bottom: 0; }
+}
