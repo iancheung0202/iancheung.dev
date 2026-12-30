@@ -282,7 +282,7 @@
 /* footer line, added by nav.js; the file list ends above it */
 #body-public .ic-foot {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  box-sizing: border-box; padding: 8px var(--ic-gutter, 24px) 10px;
+  box-sizing: border-box; padding: 10px var(--ic-gutter, 24px) 28px;
   display: flex; flex-wrap: wrap; align-items: baseline;
   background: var(--ic-paper); color: var(--ic-ink-faint);
   font: 400 12px/1.9 "Poppins", sans-serif;

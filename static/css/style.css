@@ -951,7 +951,7 @@ button,
 .site-foot {
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-4) 40px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -968,7 +968,7 @@ button,
 .site-foot-version { white-space: nowrap; }
 .site-foot-photo { margin-left: auto; padding-left: var(--space-3); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: inherit; letter-spacing: 0; color: var(--ink-muted); opacity: 0.7; text-shadow: none; }
 /* home: the same line along the bottom of the photo */
-.footer { padding: 0 0 12px; }
+.footer { padding: 0 0 28px; }
 /* lines up with the hero's own column (Bootstrap's .container widths), as inner pages line up with theirs */
 @media (min-width: 992px) { .footer .site-foot { max-width: 960px; } }
 @media (min-width: 1200px) { .footer .site-foot { max-width: 1140px; } }
@@ -998,6 +998,6 @@ button,
 }
 /* small windows: the hero can be taller than the window, so the block ends the page and the hero leaves room for it */
 @media (max-width: 991px) {
-  body > .footer { position: absolute; top: auto; bottom: 0; padding: 0 16px 12px; }
+  body > .footer { position: absolute; top: auto; bottom: 0; padding: 0 16px 24px; }
   #header:not(.header-top) > .container.hero { padding-bottom: 96px; }
 }
