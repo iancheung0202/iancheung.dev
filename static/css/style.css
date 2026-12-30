@@ -992,7 +992,8 @@ button,
   .footer .site-foot { display: block; text-align: center; }
   .footer .site-foot > :not(.site-foot-photo) { display: none; }
   .footer .site-foot-photo { display: block; margin: 0; padding: 0; }
-  body:has(#navbar.navbar-mobile) .footer { position: static; opacity: 1; }
+  /* the home footer ignores clicks until its photo name has faded in, which never happens while the menu is open */
+  body:has(#navbar.navbar-mobile) .footer { position: static; opacity: 1; pointer-events: auto; }
   body:has(#navbar.navbar-mobile) .footer .site-foot > :not(.site-foot-photo) { display: inline; }
   body:has(#navbar.navbar-mobile) .footer .site-foot a, body:has(#navbar.navbar-mobile) .footer .site-foot button, body:has(#navbar.navbar-mobile) .footer .site-foot-photo { color: var(--ink-muted); opacity: 0.7; text-shadow: none; }
   body:has(#navbar.navbar-mobile) .footer .site-foot > .site-foot-photo.site-foot-photo { display: none; }
