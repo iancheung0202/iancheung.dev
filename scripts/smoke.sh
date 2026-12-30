@@ -23,7 +23,6 @@ done
 expect 200 /
 expect 200 /story/
 expect 200 /wall/
-expect 200 /work/
 expect 302 /class/
 expect 200 /colophon/
 expect 200 /css/style.css

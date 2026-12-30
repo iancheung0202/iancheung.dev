@@ -584,7 +584,7 @@
             ['#applied-math-text', ['#linkedin-icon-link']],
             ['#reach-out-text', ['#email-icon-link']],
             ['#discord-bots-text', ['#discord-icon-link']],
-            ['#fullstack-text', ['#github-icon-link', '#nav-work']],
+            ['#fullstack-text', ['#github-icon-link', '#nav-story']],
         ];
 
         hoverGroups.forEach(([triggerSelector, targetSelectors]) => {

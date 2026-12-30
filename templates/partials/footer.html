@@ -1,7 +1,6 @@
 {% set commit = get_env(name="BUILD_COMMIT", default="") %}
 {% set built = get_env(name="BUILD_DATE", default="") %}
 <footer class="site-foot">
-  <span id="photo-filename" class="site-foot-photo"></span>
   <nav class="site-foot-links" aria-label="More">
     <button type="button" class="site-foot-group" data-name="archives" aria-expanded="false">archives</button><span class="site-foot-open" hidden>{% for n in config.extra.archives %} / <a href="/archive/{{ n }}/">v{{ n }}</a>{% endfor %}</span>
     {%- for item in config.extra.footer %} / {% if item.links -%}
@@ -9,8 +8,8 @@
     {%- else -%}
     <a href="{{ item.href }}"{% if item.href is starting_with("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a>
     {%- endif %}{% endfor %}
-  </nav>
-  <a class="site-foot-version" href="{{ config.extra.repo }}" target="_blank" rel="noopener" aria-label="Source code">v{{ config.extra.archives | length + 1 }}{% if commit %}@{{ commit }}{% endif %}{% if built %}<span class="site-foot-date"> ({{ built }})</span>{% endif %}</a>
+  </nav><span class="site-foot-sep" aria-hidden="true"> / </span><a class="site-foot-version" href="{{ config.extra.repo }}" target="_blank" rel="noopener" aria-label="Source code">v{{ config.extra.archives | length + 1 }}{% if commit %}@{{ commit }}{% endif %}{% if built %}<span class="site-foot-date"> ({{ built }})</span>{% endif %}</a>
+  <span id="photo-filename" class="site-foot-photo"></span>
 </footer>
 <script>
   // a group ("archives", "tools", "server") opens its links in place and turns into "x"; one group open at a time

@@ -42,7 +42,7 @@ Click anywhere on a page once *(browsers do not let a website make sound before 
 
 ## Photos and icons
 
-The photo behind the header is one of <span data-live="photos">a few dozen</span> that I took, mostly around the Bay Area and Hong Kong. A different one is picked every time you arrive, and its name sits at the bottom left of the page<span data-live-show="photo" hidden> *(this time you got <span data-live="photo"></span>)*</span>.
+The photo behind the header is one of <span data-live="photos">a few dozen</span> that I took, mostly around the Bay Area and Hong Kong. A different one is picked every time you arrive, and its name sits at the bottom right of the page<span data-live-show="photo" hidden> *(this time you got <span data-live="photo"></span>)*</span>.
 
 The icons are [Phosphor](https://phosphoricons.com/). The emojis are just emojis.
 
@@ -57,7 +57,7 @@ The small line at the bottom is the same on every page. The words in bold open u
 - **archives** has the <span data-live="archives">few</span> versions of this site that came before this one, starting from the one I made in 2021. I fixed what I could in them, but some of what they link to no longer exists, and those links are switched off.
 - **tools** and **server** are the things I host for myself. Most of them will ask you to log in *(sorry)*.
 
-On the right is the version, which right now reads <span data-live="version">v-something</span>. I do not pick the number: it is the number of archived versions plus one, followed by the commit the site was built from and its date.
+Right after the links is the version, which right now reads <span data-live="version">v-something</span>. I do not pick the number: it is the number of archived versions plus one, followed by the commit the site was built from and its date.
 
 ## How it runs
 

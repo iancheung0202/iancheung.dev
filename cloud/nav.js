@@ -52,7 +52,7 @@
   }
   var STORY_NAV = true; // false leaves the story link out of the header
   // name, address, opens in a new tab
-  var LINKS = [['home', SITE + '/'], ['work', SITE + '/work/'], ['story', SITE + '/story/'], ['wall', SITE + '/wall/'],
+  var LINKS = [['home', SITE + '/'], ['story', SITE + '/story/'], ['wall', SITE + '/wall/'],
                ['class', '/s/class'], ['resume', SITE + '/resume.pdf', true]];
   var SCALE = { light: ['C4', 'D4', 'E4', 'F#4', 'G#4', 'A#4'], dark: ['Bb3', 'C4', 'D4', 'E4', 'F#4', 'G#4'] };
   if (!STORY_NAV) LINKS = LINKS.filter(function (l) { return l[0] !== 'story'; });
@@ -68,12 +68,12 @@
     var a = function (name, href) {
       return '<a href="' + abs(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + name + '</a>';
     };
-    foot.innerHTML = '<span class="ic-foot-photo"></span><nav aria-label="More">' + b.footer.map(function (it) {
+    foot.innerHTML = '<nav aria-label="More">' + b.footer.map(function (it) {
       if (!it.links) return a(it.name, it.href);
       return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
         '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
-    }).join(' / ') + '</nav><a class="ic-foot-version" href="' + b.repo + '" target="_blank" rel="noopener" aria-label="Source code">v' + b.version +
-      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a>';
+    }).join(' / ') + '</nav><span class="ic-foot-sep" aria-hidden="true"> / </span><a class="ic-foot-version" href="' + b.repo + '" target="_blank" rel="noopener" aria-label="Source code">v' + b.version +
+      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a><span class="ic-foot-photo"></span>';
     // a group opens its links in place and turns into "x"; one group open at a time
     var groups = foot.querySelectorAll('.ic-foot-group');
     var set = function (g, open) {

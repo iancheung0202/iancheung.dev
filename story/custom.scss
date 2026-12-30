@@ -215,18 +215,26 @@ a.internal { background: none; padding: 0; text-decoration: underline; text-unde
 .page-footer { display: none; }
 // footer line, as on the rest of the site
 footer.ic-foot {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; column-gap: 16px;
+  display: flex; flex-wrap: wrap; align-items: baseline;
   margin: 2rem 0 0; padding: 1rem 0 1.5rem; opacity: 1; text-align: left;
   font: 400 12px/1.9 "Poppins", sans-serif; color: var(--ic-ink-faint);
   a, button { color: var(--ic-ink-muted); opacity: 0.7; font-weight: 400; text-decoration: none; background: none; }
   button { font: inherit; font-weight: 600; border: 0; padding: 0; cursor: pointer; }
   a:hover, button:hover, button:focus-visible { opacity: 1; text-decoration: underline; }
-  nav { grid-column: 2; text-align: center; }
-  .ic-foot-photo { grid-column: 1; justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ic-ink-muted); opacity: 0.7; }
-  .ic-foot-version { grid-column: 3; justify-self: end; white-space: nowrap; }
+  .ic-foot-sep { white-space: pre; }
+  .ic-foot-version { white-space: nowrap; }
+  .ic-foot-photo { margin-left: auto; padding-left: 16px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ic-ink-muted); opacity: 0.7; }
 }
-@media (max-width: 760px) {
-  footer.ic-foot { display: flex; flex-wrap: wrap; justify-content: center; }
-  footer.ic-foot nav { flex: 0 0 100%; order: -1; }
-  footer.ic-foot .ic-foot-photo { max-width: calc(100% - 170px); }
+
+/* small windows: the footer line moves into the open menu, at the bottom of its box */
+@media (max-width: 991px) {
+  footer.ic-foot { display: none; }
+  body:has(.ic-nav.ic-open) footer.ic-foot {
+    display: block; position: fixed; left: 17px; right: 17px; bottom: 47px; top: auto; z-index: 3001;
+    width: calc(100vw - 34px) !important; min-width: 0 !important; max-width: none; margin: 0; padding: 14px 20px 12px; box-sizing: border-box;
+    background: var(--ic-paper); border-top: 2px solid var(--ic-line); color: var(--ic-ink-faint); text-shadow: none; text-align: left;
+  }
+  body:has(.ic-nav.ic-open) footer.ic-foot nav { display: inline; }
+  body:has(.ic-nav.ic-open) footer.ic-foot .ic-foot-sep { white-space: normal; }
+  body:has(.ic-nav.ic-open) footer.ic-foot .ic-foot-photo { display: block; margin: 0; padding: 0; }
 }
