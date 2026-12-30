@@ -223,7 +223,6 @@ footer.ic-foot {
   a:hover, button:hover, button:focus-visible { opacity: 1; text-decoration: underline; }
   .ic-foot-sep { white-space: pre; }
   .ic-foot-version { white-space: nowrap; }
-  .ic-foot-photo { margin-left: auto; padding-left: 16px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ic-ink-muted); opacity: 0.7; }
 }
 
 /* small windows: the footer line moves into the open menu, at the bottom of its box */
@@ -236,5 +235,4 @@ footer.ic-foot {
   }
   body:has(.ic-nav.ic-open) footer.ic-foot nav { display: inline; }
   body:has(.ic-nav.ic-open) footer.ic-foot .ic-foot-sep { white-space: normal; }
-  body:has(.ic-nav.ic-open) footer.ic-foot .ic-foot-photo { display: block; margin: 0; padding: 0; }
 }

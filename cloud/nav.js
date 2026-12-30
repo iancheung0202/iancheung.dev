@@ -73,7 +73,7 @@
       return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
         '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
     }).join(' / ') + '</nav><span class="ic-foot-sep" aria-hidden="true"> / </span><a class="ic-foot-version" href="' + b.repo + '" target="_blank" rel="noopener" aria-label="Source code">v' + b.version +
-      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a><span class="ic-foot-photo"></span>';
+      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a>';
     // a group opens its links in place and turns into "x"; one group open at a time
     var groups = foot.querySelectorAll('.ic-foot-group');
     var set = function (g, open) {
@@ -122,8 +122,6 @@
         el.style.backgroundImage = "url('" + ASSETS + 'bg/' + encodeURIComponent(file) + "')";
         if (instant) el.classList.add('is-instant');
         el.classList.add('is-visible');
-        var name = document.querySelector('.ic-foot-photo');
-        if (name) name.textContent = file.replace(/\.[^/.]+$/, '') + ' \uD83D\uDCF8';
       };
       var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       var c = document.cookie.match(/(?:^|; )ic_photo=([^;]*)/);

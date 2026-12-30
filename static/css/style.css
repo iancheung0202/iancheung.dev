@@ -966,7 +966,9 @@ button,
 .site-foot a:hover, .site-foot button:hover, .site-foot button:focus-visible { opacity: 1; text-decoration: underline; }
 .site-foot-sep { white-space: pre; }
 .site-foot-version { white-space: nowrap; }
-.site-foot-photo { margin-left: auto; padding-left: var(--space-3); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: inherit; letter-spacing: 0; color: var(--ink-muted); opacity: 0.7; text-shadow: none; }
+/* the photo's name is shown on the home page only */
+.site-foot-photo { display: none; }
+.footer .site-foot-photo { display: block; margin-left: auto; padding-left: var(--space-3); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: inherit; letter-spacing: 0; color: var(--ink-muted); opacity: 0.7; text-shadow: none; }
 /* home: the same line along the bottom of the photo */
 .footer { padding: 0 0 28px; }
 /* lines up with the hero's own column (Bootstrap's .container widths), as inner pages line up with theirs */
@@ -986,7 +988,6 @@ button,
   }
   body:has(#navbar.navbar-mobile) .site-foot nav { display: inline; }
   body:has(#navbar.navbar-mobile) .site-foot .site-foot-sep { white-space: normal; }
-  body:has(#navbar.navbar-mobile) .site-foot .site-foot-photo { display: block; margin: 0; padding: 0; }
   /* home keeps the photo's name centred along the bottom of the photo */
   .footer .site-foot { display: block; text-align: center; }
   .footer .site-foot > :not(.site-foot-photo) { display: none; }

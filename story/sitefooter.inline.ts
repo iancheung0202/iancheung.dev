@@ -19,7 +19,7 @@ document.addEventListener("nav", async () => {
       return '<button type="button" class="ic-foot-group" data-name="' + it.name + '" aria-expanded="false">' + it.name + '</button>' +
         '<span class="ic-foot-open" hidden>' + it.links.map(function (l) { return ' / ' + a(l[0], l[1]); }).join('') + '</span>';
     }).join(' / ') + '</nav><span class="ic-foot-sep" aria-hidden="true"> / </span><a class="ic-foot-version" href="' + b.repo + '" target="_blank" rel="noopener" aria-label="Source code">v' + b.version +
-      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a><span class="ic-foot-photo"></span>';
+      (b.commit ? '@' + b.commit : '') + (b.date ? ' (' + b.date + ')' : '') + '</a>';
     // a group opens its links in place and turns into "x"; one group open at a time
     var groups = foot.querySelectorAll('.ic-foot-group');
     var set = function (g, open) {
@@ -39,17 +39,15 @@ document.addEventListener("nav", async () => {
   showPhoto()
 })
 
-// the header photo and its name in the footer; picked once, then kept from page to page
+// the header photo; picked once, then kept from page to page
 let photo = document.documentElement.getAttribute("data-photo")
 function showPhoto() {
   const el = document.querySelector(".ic-photo")
-  const name = document.querySelector(".ic-foot-photo")
   if (!photo) return
   if (el) {
     el.style.backgroundImage = "url('/img/bg/" + encodeURIComponent(photo) + "')"
     el.classList.add("is-visible")
   }
-  if (name) name.textContent = photo.replace(/\.[^/.]+$/, "") + " \u{1F4F8}"
 }
 document.addEventListener("nav", async () => {
   if (photo) return showPhoto()

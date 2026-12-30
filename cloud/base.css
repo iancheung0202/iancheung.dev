@@ -292,7 +292,6 @@
 #body-public .ic-foot a:hover, #body-public .ic-foot button:hover, #body-public .ic-foot button:focus-visible { opacity: 1; text-decoration: underline; }
 #body-public .ic-foot-sep { white-space: pre; }
 #body-public .ic-foot-version { white-space: nowrap; }
-#body-public .ic-foot-photo { margin-left: auto; padding-left: 16px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ic-ink-muted); opacity: 0.7; }
 /* small windows: the footer line moves into the open menu, at the bottom of its box */
 @media (max-width: 991px) {
   #body-public .ic-foot { display: none; }
@@ -303,7 +302,6 @@
   }
   #body-public:has(.ic-nav.ic-open) .ic-foot nav { display: inline; }
   #body-public:has(.ic-nav.ic-open) .ic-foot .ic-foot-sep { white-space: normal; }
-  #body-public:has(.ic-nav.ic-open) .ic-foot .ic-foot-photo { display: block; margin: 0; padding: 0; }
 }
 /* nav.js sets --ic-foot-h to the footer's real height */
 #body-public { --ic-foot-h: 64px; }

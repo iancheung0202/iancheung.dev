@@ -42,7 +42,7 @@ Click anywhere on a page once *(browsers do not let a website make sound before 
 
 ## Photos and icons
 
-The photo behind the header is one of <span data-live="photos">a few dozen</span> that I took, mostly around the Bay Area and Hong Kong. A different one is picked every time you arrive, and its name sits at the bottom right of the page<span data-live-show="photo" hidden> *(this time you got <span data-live="photo"></span>)*</span>.
+The photo behind the header is one of <span data-live="photos">a few dozen</span> that I took, mostly around the Bay Area and Hong Kong. A different one is picked every time you arrive, and its name sits at the bottom of the home page<span data-live-show="photo" hidden> *(this time you got <span data-live="photo"></span>)*</span>.
 
 The icons are [Phosphor](https://phosphoricons.com/). The emojis are just emojis.
 

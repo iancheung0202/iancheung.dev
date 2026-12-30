@@ -8,7 +8,6 @@ const SiteFooter: QuartzComponent = () => (
     <nav aria-label="More">
       <a href="/colophon/">colophon</a>
     </nav>
-    <span class="ic-foot-photo"></span>
   </footer>
 )
 SiteFooter.afterDOMLoaded = script
