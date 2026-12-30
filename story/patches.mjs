@@ -38,7 +38,11 @@ patch(
 )
 
 // The site's favicon instead of Quartz's.
-patch("quartz/components/Head.tsx", `joinSegments(baseDir, "static/icon.png")`, `"/img/favicon.png"`)
+patch(
+  "quartz/components/Head.tsx",
+  `joinSegments(baseDir, "static/icon.png")`,
+  `"/img/favicon.png"`,
+)
 
 // Quartz restores the page list's last scroll position, or scrolls the whole page to bring the
 // current note into view. Here the list keeps its position when the current note is visible in
@@ -93,8 +97,8 @@ patch(
         </p>`,
 )
 
-// The footer sits below the page grid, not inside it: the page list stays pinned for the whole
-// height of the grid, so a footer inside it was drawn over the list at the end of a note.
+// The footer sits below the page grid, not inside it. The page list stays pinned for the whole
+// height of the grid and would cover a footer placed inside.
 patch(
   "quartz/components/renderPage.tsx",
   `            <Footer {...componentData} />

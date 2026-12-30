@@ -1,0 +1,23 @@
+{
+  "printWidth": 100,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": [
+        "*.css",
+        "*.scss"
+      ],
+      "options": {
+        "singleQuote": false
+      }
+    },
+    {
+      "files": "story/**",
+      "options": {
+        "semi": false,
+        "singleQuote": false,
+        "trailingComma": "all"
+      }
+    }
+  ]
+}

@@ -24,12 +24,16 @@ try {
   const entry = performance.getEntriesByType("navigation")[0]
   const reload = entry && entry.type === "reload"
   const cookie = document.cookie.match(/(?:^|; )ic_photo=([^;]*)/)
-  const kept = reload ? null : sessionStorage.getItem("bg-photo") || (cookie && decodeURIComponent(cookie[1]))
+  const kept = reload
+    ? null
+    : sessionStorage.getItem("bg-photo") || (cookie && decodeURIComponent(cookie[1]))
   if (kept) {
     document.documentElement.setAttribute("data-photo", kept)
     const css = document.createElement("style")
     css.textContent =
-      'html[data-photo] .ic-photo{background-image:url("/img/bg/' + encodeURIComponent(kept) + '");opacity:1;transition:none}'
+      'html[data-photo] .ic-photo{background-image:url("/img/bg/' +
+      encodeURIComponent(kept) +
+      '");opacity:1;transition:none}'
     document.head.append(css)
   }
 } catch (e) {}

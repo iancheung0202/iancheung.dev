@@ -86,8 +86,12 @@
   background: var(--ic-paper) !important;
   font-family: var(--font-face);
 }
-:root[data-nerd="on"] #body-public { --font-face: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-#body-public footer.guest-box { display: none !important; }
+:root[data-nerd="on"] #body-public {
+  --font-face: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+#body-public footer.guest-box {
+  display: none !important;
+}
 
 /* header: Nextcloud's own contents are hidden, nav.js adds the site's bar */
 #body-public #header {
@@ -98,17 +102,62 @@
   overflow: visible;
 }
 #body-public #header > .header-start,
-#body-public #header > .header-end { display: none !important; }
-#body-public #header:not(.ic-ready)::before { content: "Ian Cheung"; font: 700 32px/80px "Poppins", sans-serif; color: #fff; }
+#body-public #header > .header-end {
+  display: none !important;
+}
+#body-public #header:not(.ic-ready)::before {
+  content: "Ian Cheung";
+  font:
+    700 32px/80px "Poppins",
+    sans-serif;
+  color: #fff;
+}
 /* the same photo as the site's header, darkened; nav.js picks it */
-#body-public #header .ic-photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease; }
-#body-public #header .ic-photo.is-visible { opacity: 1; }
-#body-public #header .ic-photo.is-instant { transition: none; }
-#body-public #header .ic-photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); }
-#body-public .ic-bar { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; }
-#body-public .ic-name { display: flex; align-items: center; }
-#body-public .ic-brand { font: 700 32px/1.2 "Poppins", sans-serif; color: #fff; white-space: nowrap; text-decoration: none; }
-#body-public .ic-tools { display: inline-flex; align-items: center; margin-left: 16px; }
+#body-public #header .ic-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+#body-public #header .ic-photo.is-visible {
+  opacity: 1;
+}
+#body-public #header .ic-photo.is-instant {
+  transition: none;
+}
+#body-public #header .ic-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+#body-public .ic-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+#body-public .ic-name {
+  display: flex;
+  align-items: center;
+}
+#body-public .ic-brand {
+  font:
+    700 32px/1.2 "Poppins",
+    sans-serif;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+}
+#body-public .ic-tools {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 16px;
+}
 #body-public .ic-tools button {
   position: relative;
   all: unset;
@@ -120,13 +169,25 @@
   color: #fff;
   cursor: pointer;
 }
-#body-public .ic-tools button:first-child { margin-left: 0; }
+#body-public .ic-tools button:first-child {
+  margin-left: 0;
+}
 #body-public .ic-tools button:hover,
-#body-public .ic-tools button.ic-active { color: var(--ic-accent-bright); }
-#body-public .ic-tools button:focus-visible { outline: 2px solid var(--ic-accent-bright); outline-offset: 2px; }
-#body-public .ic-icon { display: block; fill: currentColor; }
+#body-public .ic-tools button.ic-active {
+  color: var(--ic-accent-bright);
+}
+#body-public .ic-tools button:focus-visible {
+  outline: 2px solid var(--ic-accent-bright);
+  outline-offset: 2px;
+}
+#body-public .ic-icon {
+  display: block;
+  fill: currentColor;
+}
 #body-public:not([data-theme-dark]) .ic-when-dark,
-#body-public[data-theme-dark] .ic-when-light { display: none; }
+#body-public[data-theme-dark] .ic-when-light {
+  display: none;
+}
 #body-public .ic-tools [data-tip]::after {
   content: attr(data-tip);
   position: absolute;
@@ -137,25 +198,48 @@
   border-radius: 4px;
   background: var(--ic-surface);
   color: var(--ic-ink);
-  font: 500 12px/1.4 "Poppins", sans-serif;
+  font:
+    500 12px/1.4 "Poppins",
+    sans-serif;
   white-space: nowrap;
   box-shadow: var(--ic-shadow);
   opacity: 0;
   pointer-events: none;
   z-index: 20;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 #body-public .ic-tools [data-tip]:hover::after,
-#body-public .ic-tools [data-tip]:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+#body-public .ic-tools [data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 
-#body-public .ic-nav ul { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-#body-public .ic-nav li { position: relative; }
-#body-public .ic-nav li + li { margin-left: 26px; }
-@media (min-width: 992px) and (max-width: 1199px) { #body-public .ic-nav li + li { margin-left: 16px; } }
+#body-public .ic-nav ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#body-public .ic-nav li {
+  position: relative;
+}
+#body-public .ic-nav li + li {
+  margin-left: 26px;
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #body-public .ic-nav li + li {
+    margin-left: 16px;
+  }
+}
 #body-public .ic-nav a,
 #body-public .ic-nav .ic-div {
   position: relative;
-  font: 500 16px/1.5 "Poppins", sans-serif;
+  font:
+    500 16px/1.5 "Poppins",
+    sans-serif;
   color: #fff;
   white-space: nowrap;
   text-decoration: none;
@@ -170,21 +254,50 @@
   background: var(--ic-accent-bright);
 }
 #body-public .ic-nav a:hover,
-#body-public .ic-nav a.active { color: var(--ic-accent-bright); }
+#body-public .ic-nav a.active {
+  color: var(--ic-accent-bright);
+}
 #body-public .ic-nav a:hover::before,
-#body-public .ic-nav a.active::before { width: 25px; }
-#body-public .ic-burger { all: unset; display: none; color: #fff; font-size: 28px; line-height: 0; cursor: pointer; }
+#body-public .ic-nav a.active::before {
+  width: 25px;
+}
+#body-public .ic-burger {
+  all: unset;
+  display: none;
+  color: #fff;
+  font-size: 28px;
+  line-height: 0;
+  cursor: pointer;
+}
 #body-public .ic-burger .ic-when-open,
-#body-public .ic-nav.ic-open .ic-burger .ic-when-closed { display: none; }
-#body-public .ic-nav.ic-open .ic-burger .ic-when-open { display: block; }
+#body-public .ic-nav.ic-open .ic-burger .ic-when-closed {
+  display: none;
+}
+#body-public .ic-nav.ic-open .ic-burger .ic-when-open {
+  display: block;
+}
 
 /* phones and tablets: the links fold into a menu, as on the site */
 @media (max-width: 991px) {
-  #body-public .ic-burger { display: block; }
+  #body-public .ic-burger {
+    display: block;
+  }
   #body-public .ic-nav ul,
-  #body-public .ic-nav .ic-div { display: none; }
-  #body-public .ic-nav.ic-open { position: fixed; inset: 0; z-index: 3000; background: var(--ic-paper); }
-  #body-public .ic-nav.ic-open .ic-burger { position: absolute; top: 15px; right: 15px; color: var(--ic-accent); }
+  #body-public .ic-nav .ic-div {
+    display: none;
+  }
+  #body-public .ic-nav.ic-open {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: var(--ic-paper);
+  }
+  #body-public .ic-nav.ic-open .ic-burger {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: var(--ic-accent);
+  }
   #body-public .ic-nav.ic-open ul {
     display: block;
     position: absolute;
@@ -193,22 +306,47 @@
     overflow-y: auto;
     border: 2px solid var(--ic-line);
   }
-  #body-public .ic-nav.ic-open li { padding: 12px 20px; margin: 0; }
-  #body-public .ic-nav.ic-open a { color: var(--ic-ink-muted); }
+  #body-public .ic-nav.ic-open li {
+    padding: 12px 20px;
+    margin: 0;
+  }
+  #body-public .ic-nav.ic-open a {
+    color: var(--ic-ink-muted);
+  }
   #body-public .ic-nav.ic-open a:hover,
-  #body-public .ic-nav.ic-open a.active { color: var(--ic-accent); }
-  #body-public .ic-nav.ic-open a::before { background: var(--ic-accent); }
+  #body-public .ic-nav.ic-open a.active {
+    color: var(--ic-accent);
+  }
+  #body-public .ic-nav.ic-open a::before {
+    background: var(--ic-accent);
+  }
 }
 @media (max-width: 768px) {
-  #body-public { --header-height: 60px; }
-  #body-public #header { height: 60px; padding-inline: 16px; }
-  #body-public .ic-brand { font-size: 26px; }
-  #body-public #header:not(.ic-ready)::before { font-size: 26px; line-height: 60px; }
+  #body-public {
+    --header-height: 60px;
+  }
+  #body-public #header {
+    height: 60px;
+    padding-inline: 16px;
+  }
+  #body-public .ic-brand {
+    font-size: 26px;
+  }
+  #body-public #header:not(.ic-ready)::before {
+    font-size: 26px;
+    line-height: 60px;
+  }
 }
 @media (max-width: 400px) {
-  #body-public .ic-brand { font-size: 22px; }
-  #body-public .ic-tools { margin-left: 10px; }
-  #body-public .ic-tools button { font-size: 23px; }
+  #body-public .ic-brand {
+    font-size: 22px;
+  }
+  #body-public .ic-tools {
+    margin-left: 10px;
+  }
+  #body-public .ic-tools button {
+    font-size: 23px;
+  }
 }
 
 /* content: flat paper page in the site column */
@@ -218,12 +356,23 @@
   border-radius: 0;
   padding-inline: calc(var(--ic-gutter) - 12px);
 }
-@media (max-width: 768px) { #body-public #content-vue { padding-inline: 4px; } }
+@media (max-width: 768px) {
+  #body-public #content-vue {
+    padding-inline: 4px;
+  }
+}
 
 /* class share: rows stay hidden until nav.js has filtered the list to what is public
    (the animation shows them anyway after 6s if the script fails) */
-#body-public:not(.ic-live) .files-list__tbody { visibility: hidden; animation: ic-reveal 0s 6s forwards; }
-@keyframes ic-reveal { to { visibility: visible; } }
+#body-public:not(.ic-live) .files-list__tbody {
+  visibility: hidden;
+  animation: ic-reveal 0s 6s forwards;
+}
+@keyframes ic-reveal {
+  to {
+    visibility: visible;
+  }
+}
 
 /* "CLASS / MY NOTES" heading block from the site's explorer, only on the /s/class share */
 #body-public.ic-class .files-list__header--public {
@@ -240,14 +389,19 @@
 #body-public.ic-class .files-list__header--public::before {
   content: "CLASS";
   top: 28px;
-  font: 500 13px/1.4 "Poppins", sans-serif;
+  font:
+    500 13px/1.4 "Poppins",
+    sans-serif;
   letter-spacing: 2px;
   color: var(--ic-accent);
 }
 #body-public.ic-class .files-list__header--public::after {
   content: "MY NOTES";
   top: 50px;
-  font: 400 44px/1 "Crowd Pleaser", "Poppins", sans-serif;
+  font:
+    400 44px/1 "Crowd Pleaser",
+    "Poppins",
+    sans-serif;
   color: var(--ic-ink);
 }
 #body-public.ic-class .files-list__header--public .files-list__breadcrumbs::before {
@@ -255,55 +409,138 @@
   position: absolute;
   left: 12px;
   top: 106px;
-  font: 400 14px/1.4 "Open Sans", sans-serif;
+  font:
+    400 14px/1.4 "Open Sans",
+    sans-serif;
   color: var(--ic-ink-muted);
   white-space: nowrap;
 }
 @media (max-width: 480px) {
-  #body-public.ic-class .files-list__header--public .files-list__breadcrumbs::before { right: 12px; white-space: normal; top: 100px; }
-  #body-public.ic-class .files-list__header--public { padding-top: 152px; }
+  #body-public.ic-class .files-list__header--public .files-list__breadcrumbs::before {
+    right: 12px;
+    white-space: normal;
+    top: 100px;
+  }
+  #body-public.ic-class .files-list__header--public {
+    padding-top: 152px;
+  }
 }
 
 /* file rows: folder names in Poppins, tag chip in the accent colour */
-#body-public .files-list__row-name-text { font-size: 15px; color: var(--ic-ink); }
-#body-public tr.files-list__row[data-cy-files-list-row-name]:not([data-cy-files-list-row-name*="."]) .files-list__row-name-text {
+#body-public .files-list__row-name-text {
+  font-size: 15px;
+  color: var(--ic-ink);
+}
+#body-public
+  tr.files-list__row[data-cy-files-list-row-name]:not([data-cy-files-list-row-name*="."])
+  .files-list__row-name-text {
   font-family: "Poppins", sans-serif;
   font-weight: 600;
 }
-#body-public .files-list__row-name-ext { color: var(--ic-ink-faint); }
-#body-public .files-list__row-icon .folder-icon { color: var(--ic-accent); }
+#body-public .files-list__row-name-ext {
+  color: var(--ic-ink-faint);
+}
+#body-public .files-list__row-icon .folder-icon {
+  color: var(--ic-accent);
+}
 /* on the class share everything listed is public, so the tag pill says nothing */
-#body-public.ic-class .files-list__system-tags { display: none !important; }
+#body-public.ic-class .files-list__system-tags {
+  display: none !important;
+}
 #body-public .files-list__column,
 #body-public .files-list__row-size,
 #body-public .files-list__row-mtime,
-#body-public .files-list__tfoot td { color: var(--ic-ink-muted); font-size: 13px; }
+#body-public .files-list__tfoot td {
+  color: var(--ic-ink-muted);
+  font-size: 13px;
+}
 
 /* footer line, added by nav.js; the file list ends above it */
 #body-public .ic-foot {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  box-sizing: border-box; padding: 10px var(--ic-gutter, 24px) 28px;
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  background: var(--ic-paper); color: var(--ic-ink-faint);
-  font: 400 13px/1.9 "Poppins", sans-serif;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  padding: 10px var(--ic-gutter, 24px) 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  background: var(--ic-paper);
+  color: var(--ic-ink-faint);
+  font:
+    400 13px/1.9 "Poppins",
+    sans-serif;
 }
-#body-public .ic-foot a, #body-public .ic-foot button { color: var(--ic-ink-muted); opacity: 0.7; text-decoration: none; }
-#body-public .ic-foot button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; margin: 0; min-height: 0; cursor: pointer; }
-#body-public .ic-foot a:hover, #body-public .ic-foot button:hover, #body-public .ic-foot button:focus-visible { opacity: 1; text-decoration: underline; }
-#body-public .ic-foot-sep { white-space: pre; }
-#body-public .ic-foot-version { white-space: nowrap; }
+#body-public .ic-foot a,
+#body-public .ic-foot button {
+  color: var(--ic-ink-muted);
+  opacity: 0.7;
+  text-decoration: none;
+}
+#body-public .ic-foot button {
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  cursor: pointer;
+}
+#body-public .ic-foot a:hover,
+#body-public .ic-foot button:hover,
+#body-public .ic-foot button:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+#body-public .ic-foot-sep {
+  white-space: pre;
+}
+#body-public .ic-foot-version {
+  white-space: nowrap;
+}
 /* small windows: the footer line moves into the open menu, at the bottom of its box */
 @media (max-width: 991px) {
-  #body-public .ic-foot { display: none; }
-  #body-public:has(.ic-nav.ic-open) .ic-foot {
-    display: block; position: fixed; left: 17px; right: 17px; bottom: 47px; top: auto; z-index: 3001;
-    width: calc(100vw - 34px); max-width: none; margin: 0; padding: 14px 20px 12px; box-sizing: border-box;
-    background: var(--ic-paper); border-top: 2px solid var(--ic-line); color: var(--ic-ink-faint); text-shadow: none; text-align: left;
+  #body-public .ic-foot {
+    display: none;
   }
-  #body-public:has(.ic-nav.ic-open) .ic-foot nav { display: inline; }
-  #body-public:has(.ic-nav.ic-open) .ic-foot .ic-foot-sep { white-space: normal; }
+  #body-public:has(.ic-nav.ic-open) .ic-foot {
+    display: block;
+    position: fixed;
+    left: 17px;
+    right: 17px;
+    bottom: 47px;
+    top: auto;
+    z-index: 3001;
+    width: calc(100vw - 34px);
+    max-width: none;
+    margin: 0;
+    padding: 14px 20px 12px;
+    box-sizing: border-box;
+    background: var(--ic-paper);
+    border-top: 2px solid var(--ic-line);
+    color: var(--ic-ink-faint);
+    text-shadow: none;
+    text-align: left;
+  }
+  #body-public:has(.ic-nav.ic-open) .ic-foot nav {
+    display: inline;
+  }
+  #body-public:has(.ic-nav.ic-open) .ic-foot .ic-foot-sep {
+    white-space: normal;
+  }
 }
 /* nav.js sets --ic-foot-h to the footer's real height */
-#body-public { --ic-foot-h: 64px; }
-#body-public.ic-has-foot #content-vue { height: calc(100% - 80px - var(--ic-foot-h)) !important; }
-@media (max-width: 991px) { #body-public.ic-has-foot #content-vue { height: calc(100% - var(--header-height, 80px)) !important; } }
+#body-public {
+  --ic-foot-h: 64px;
+}
+#body-public.ic-has-foot #content-vue {
+  height: calc(100% - 80px - var(--ic-foot-h)) !important;
+}
+@media (max-width: 991px) {
+  #body-public.ic-has-foot #content-vue {
+    height: calc(100% - var(--header-height, 80px)) !important;
+  }
+}

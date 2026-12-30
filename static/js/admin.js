@@ -11,29 +11,29 @@
  *   SiteAdmin.api(url, opts)     -> fetch JSON with the CSRF header; a 401 drops admin mode
  */
 (function () {
-  "use strict";
+  'use strict';
 
   let admin = false;
   const subscribers = new Set();
 
   async function api(url, opts = {}) {
     const res = await fetch(url, {
-      credentials: "same-origin",
+      credentials: 'same-origin',
       ...opts,
       headers: {
-        ...(opts.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
-        "X-Requested-With": "fetch",
+        ...(opts.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+        'X-Requested-With': 'fetch',
         ...(opts.headers || {}),
       },
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const isLogin = String(url).endsWith("api/admin/login");
+      const isLogin = String(url).endsWith('api/admin/login');
       if (res.status === 401 && !isLogin) {
         set(false);
-        throw new Error("Your admin session has ended. Please log in again.");
+        throw new Error('Your admin session has ended. Please log in again.');
       }
-      const err = new Error(data.error || "Something went wrong.");
+      const err = new Error(data.error || 'Something went wrong.');
       err.status = res.status;
       throw err;
     }
@@ -44,35 +44,45 @@
     value = !!value;
     if (value === admin) return;
     admin = value;
-    document.documentElement.classList.toggle("is-admin", admin);
+    document.documentElement.classList.toggle('is-admin', admin);
     subscribers.forEach((fn) => {
-      try { fn(admin); } catch (e) { console.error("[admin]", e); }
+      try {
+        fn(admin);
+      } catch (e) {
+        console.error('[admin]', e);
+      }
     });
   }
 
   async function refresh() {
     try {
-      const d = await api("/api/admin/status");
+      const d = await api('/api/admin/status');
       set(d.admin);
-    } catch (_) { /* offline or server error: keep whatever we had */ }
+    } catch (_) {
+      /* offline or server error: keep whatever we had */
+    }
     return admin;
   }
 
   async function login(password) {
-    await api("/api/admin/login", { method: "POST", body: JSON.stringify({ password }) });
+    await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
     set(true);
   }
 
   async function logout() {
-    try { await api("/api/admin/logout", { method: "POST" }); } catch (_) { /* still leave locally */ }
+    try {
+      await api('/api/admin/logout', { method: 'POST' });
+    } catch (_) {
+      /* still leave locally */
+    }
     set(false);
   }
 
   let dialog = null;
   function buildDialog() {
-    const d = document.createElement("dialog");
-    d.className = "dialog admin-dialog";
-    d.setAttribute("aria-label", "Admin login");
+    const d = document.createElement('dialog');
+    d.className = 'dialog admin-dialog';
+    d.setAttribute('aria-label', 'Admin login');
     d.innerHTML =
       '<div class="term">' +
       '<div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>' +
@@ -89,29 +99,36 @@
   function promptLogin() {
     if (admin) return Promise.resolve(true);
     dialog = dialog || buildDialog();
-    const input = dialog.querySelector(".admin-dialog-input");
-    const error = dialog.querySelector(".admin-dialog-error");
-    input.value = "";
+    const input = dialog.querySelector('.admin-dialog-input');
+    const error = dialog.querySelector('.admin-dialog-error');
+    input.value = '';
     input.disabled = false;
-    error.textContent = "";
-    error.classList.remove("err");
+    error.textContent = '';
+    error.classList.remove('err');
 
     return new Promise((resolve) => {
       let done = false;
       const finish = (ok) => {
         if (done) return;
         done = true;
-        input.removeEventListener("keydown", onKey);
-        dialog.removeEventListener("close", onCancel);
-        dialog.removeEventListener("click", onBackdrop);
-        input.value = "";
+        input.removeEventListener('keydown', onKey);
+        dialog.removeEventListener('close', onCancel);
+        dialog.removeEventListener('click', onBackdrop);
+        input.value = '';
         input.disabled = false;
         if (dialog.open) dialog.close();
         resolve(ok);
       };
       const onCancel = () => finish(false);
-      const onKey = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
-      const onBackdrop = (e) => { if (e.target === dialog) finish(false); };
+      const onKey = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submit();
+        }
+      };
+      const onBackdrop = (e) => {
+        if (e.target === dialog) finish(false);
+      };
       let busy = false;
       const submit = async () => {
         if (!input.value || busy) return;
@@ -122,19 +139,20 @@
           finish(true);
         } catch (e) {
           // sudo's own words for a wrong password; anything else as the server said it
-          error.textContent = e.status === 401 || e.status === 403 ? "Sorry, try again." : e.message;
-          error.classList.add("err");
+          error.textContent =
+            e.status === 401 || e.status === 403 ? 'Sorry, try again.' : e.message;
+          error.classList.add('err');
           input.disabled = false;
-          input.value = "";
+          input.value = '';
           input.focus();
         } finally {
           busy = false;
           if (!done) input.disabled = false;
         }
       };
-      input.addEventListener("keydown", onKey);
-      dialog.addEventListener("close", onCancel);
-      dialog.addEventListener("click", onBackdrop);
+      input.addEventListener('keydown', onKey);
+      dialog.addEventListener('close', onCancel);
+      dialog.addEventListener('click', onBackdrop);
       dialog.showModal();
       input.focus();
     });
@@ -142,7 +160,7 @@
 
   async function toggle() {
     if (admin) {
-      if (confirm("Log out of admin mode?")) await logout();
+      if (confirm('Log out of admin mode?')) await logout();
     } else {
       await promptLogin();
     }
@@ -163,5 +181,7 @@
   };
 
   refresh();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
 })();

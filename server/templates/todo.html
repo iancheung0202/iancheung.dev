@@ -23,7 +23,7 @@
 
         body {
             background-color: var(--mc-bg);
-            /* Minecraft Panorama Background */
+            /* Panorama background */
             background-image: url('https://external-preview.redd.it/_1pJrHwb2YPVbxayqOAPpmtxhbNZzAHBt2E9ZCx-PYA.jpg?auto=webp&s=87599a92b9173f2d6ca8443b2a5b8d70d2a761c6');
             background-size: cover;
             background-position: center;
@@ -38,7 +38,7 @@
             overflow-x: hidden;
         }
 
-        /* Animated Panoramic Background Effect */
+        /* Slow pan across the panorama */
         @keyframes pan {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -57,7 +57,7 @@
             z-index: 10;
         }
 
-        /* Minecraft UI Window Style */
+        /* Window */
         .mc-window {
             background-color: #C6C6C6;
             border: 4px solid #000;
@@ -92,7 +92,7 @@
             letter-spacing: 2px;
         }
 
-        /* Form Inputs */
+        /* Inputs */
         .form-row {
             display: flex;
             gap: 10px;
@@ -144,7 +144,7 @@
         }
         .mc-btn:hover { background: var(--mc-btn-hover); }
 
-        /* Task List */
+        /* Task list */
         .task-list {
             margin-top: 20px;
             max-height: 500px;
@@ -197,7 +197,7 @@
         .task-due.overdue { color: #AA0000; font-weight: bold; }
         .task-due.soon { color: #AA5500; }
 
-        /* Inventory Slot Buttons */
+        /* Inventory slot buttons */
         .inv-slot {
             width: 36px;
             height: 36px;
@@ -253,7 +253,7 @@
                 <div class="mc-title-bar">Inventory</div>
                 <div class="mc-panel">
 
-                    <!-- Input Form -->
+                    <!-- New task -->
                     <div style="margin-bottom: 15px; border-bottom: 2px solid #888; padding-bottom: 15px;">
                         <div class="form-row">
                             <div class="mc-input-group" style="flex: 2;">
@@ -331,7 +331,7 @@
                     const list = document.getElementById('todo-list');
                     list.innerHTML = '';
 
-                    // Sort: Pinned first, then Completed last, then by Date
+                    // Pinned first, completed last, then by date
                     const sortedTodos = [...todos].sort((a, b) => {
                         if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
                         if (a.completed !== b.completed) return a.completed ? 1 : -1;
@@ -393,7 +393,7 @@
                                 </div>
                             </div>
 
-                            <!-- Inventory Slots -->
+                            <!-- Pin, done, delete -->
                             <div class="inv-slot" title="${todo.pinned ? 'Unpin' : 'Pin'}" onclick="togglePin(${index})">
                                 <span class="pixel-icon ${todo.pinned ? 'icon-pin' : 'icon-unpin'}"></span>
                             </div>

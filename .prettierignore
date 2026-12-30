@@ -1,0 +1,11 @@
+static/archive/
+static/vendor/
+static/img/
+public/
+data/
+*.html
+*.md
+*.yml
+*.json
+*.yaml
+cloud/fonts.css
