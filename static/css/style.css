@@ -11,7 +11,7 @@
 
 /* Base rules that used to come from Bootstrap. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
 body { margin: 0; font-size: 1rem; line-height: 1.5; }
 h1, h2, h3, h4, h5, h6 { margin: 0 0 0.5rem; line-height: 1.2; font-weight: 500; }
 p { margin: 0 0 1rem; }
@@ -956,7 +956,7 @@ button,
   flex-wrap: wrap;
   align-items: baseline;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--ink-faint);
 }

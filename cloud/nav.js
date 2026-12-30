@@ -145,6 +145,12 @@
       var open = nav.classList.toggle('ic-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // widened past the menu's breakpoint with the menu open: close it, the links are back in the bar
+    window.matchMedia('(min-width: 992px)').addEventListener('change', function (e) {
+      if (!e.matches) return;
+      nav.classList.remove('ic-open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
   }
   if (!btnTheme) return;
 

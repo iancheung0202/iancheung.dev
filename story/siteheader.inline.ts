@@ -29,6 +29,21 @@ burger.addEventListener("click", () => {
   const open = nav.classList.toggle("ic-open")
   burger.setAttribute("aria-expanded", open ? "true" : "false")
 })
+// widened past the menu's breakpoint with the menu open: close it, the links are back in the bar
+window.matchMedia("(min-width: 992px)").addEventListener("change", (e) => {
+  if (!e.matches) return
+  nav.classList.remove("ic-open")
+  burger.setAttribute("aria-expanded", "false")
+})
+// Quartz leaves the page list open over the note when a wide window is narrowed, and folded
+// when a narrow one is widened: fold it going narrow, open it going wide.
+window.matchMedia("(max-width: 800px)").addEventListener("change", (e) => {
+  document.querySelectorAll(".explorer").forEach((ex) => {
+    ex.classList.toggle("collapsed", e.matches)
+    ex.setAttribute("aria-expanded", e.matches ? "false" : "true")
+  })
+  document.documentElement.classList.remove("mobile-no-scroll")
+})
 
 // sound: the site's synth, loaded on first use
 let synth = null

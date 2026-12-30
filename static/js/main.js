@@ -35,6 +35,13 @@
     const open = select('#navbar').classList.toggle('navbar-mobile')
     this.setAttribute('aria-expanded', open)
   })
+  // widened past the menu's breakpoint with the menu open: close it, the links are back in the bar
+  window.matchMedia('(min-width: 992px)').addEventListener('change', e => {
+    const toggle = select('.mobile-nav-toggle')
+    if (!e.matches || !toggle) return
+    select('#navbar').classList.remove('navbar-mobile')
+    toggle.setAttribute('aria-expanded', 'false')
+  })
 
   /**
    * Leaving home folds the hero into the top bar first, then the new page
@@ -130,6 +137,8 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.social-dropdown')) closeMenus()
   })
+  // an open list was placed for the old window size, so a resize closes it
+  window.addEventListener('resize', closeMenus)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMenus()
   })
